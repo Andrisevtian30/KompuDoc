@@ -42,9 +42,18 @@ Buka file `index.html` menggunakan browser seperti Google Chrome. Alternatifnya,
 KompuDoc/
 ├── index.html
 ├── home.html
+├── konsultasi.html          # Menu utama konsultasi (dari Figma)
+├── pilih-perangkat.html     # Pilih perangkat konsultasi (dari Figma)
+├── assets/
+|    ├── menu-konsultasi/    # ikon SVG hasil ekspor Figma
+|    └── pilih-perangkat/
 ├── css/
-|    └── style.css
+|    ├── style.css
+|    └── konsultasi.css
 └── js/
      ├── login.js
-     └── home.js
+     ├── home.js
+     ├── kd-frame.js
+     ├── konsultasi.js
+     └── pilih-perangkat.js
 ```

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsultasi - KompuDoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/konsultasi.css">
+</head>
+<body class="kd-body">
+
+  <!-- Figma: "Menu utama konsultasi" (1440 x 960) -->
+  <div class="kd-frame" data-figma="Menu utama konsultasi">
+
+    <!-- Figma: "Bottom navigation" — di desain posisinya di atas frame -->
+    <nav class="kd-nav" aria-label="Navigasi utama">
+      <a class="kd-nav-item" href="konsultasi.html" aria-current="page">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/house.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Beranda</span>
+      </a>
+      <!-- TODO: hubungkan ke halaman Riwayat -->
+      <a class="kd-nav-item" href="#riwayat">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/clock-3.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Riwayat</span>
+      </a>
+      <!-- TODO: hubungkan ke halaman Bantuan -->
+      <a class="kd-nav-item" href="#bantuan">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/message-circle-question.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Bantuan</span>
+      </a>
+      <!-- TODO: hubungkan ke halaman Profil -->
+      <a class="kd-nav-item" href="#profil">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/circle-user-round.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Profil</span>
+      </a>
+    </nav>
+
+    <!-- Figma: "Desktop content" -->
+    <div class="kd-desktop">
+
+      <header class="kd-header">
+        <div class="kd-welcome">
+          <div class="kd-avatar" id="avatarInitials" aria-hidden="true">AR</div>
+          <div class="kd-welcome-copy">
+            <p class="kd-welcome-greeting">Selamat datang,</p>
+            <p class="kd-welcome-name"><span id="welcomeName">Ardi</span> 👋</p>
+          </div>
+        </div>
+
+        <div class="kd-header-actions">
+          <!-- TODO: buka panel notifikasi -->
+          <button type="button" class="kd-notif" aria-label="Notifikasi (ada yang belum dibaca)">
+            <img class="kd-icon" src="assets/menu-konsultasi/bell.svg" width="19" height="19" alt="">
+            <span class="kd-notif-dot"></span>
+          </button>
+          <div class="kd-status-pill" aria-hidden="true">
+            <span class="kd-status-time">9:41</span>
+            <img class="kd-icon" src="assets/menu-konsultasi/ios-signal.svg" width="17" height="17" alt="">
+            <img class="kd-icon" src="assets/menu-konsultasi/ios-wifi-signal.svg" width="17" height="17" alt="">
+            <img class="kd-icon" src="assets/menu-konsultasi/ios-battery-full.svg" width="23" height="17" alt="">
+          </div>
+        </div>
+      </header>
+
+      <main class="kd-main">
+
+        <!-- Figma: "Primary column" -->
+        <div class="kd-primary">
+
+          <section class="kd-banner" aria-label="Bantuan perangkat">
+            <div class="kd-banner-copy">
+              <h1 class="kd-banner-title">Ada kendala perangkat?</h1>
+              <p class="kd-banner-desc">Ceritakan masalahmu, konsultan kami siap membantu.</p>
+              <div class="kd-banner-note">
+                <img class="kd-icon" src="assets/menu-konsultasi/circle-check.svg" width="13" height="13" alt="">
+                <p class="kd-banner-note-text">Respons cepat • langkah mudah</p>
+              </div>
+            </div>
+            <div class="kd-support-art" aria-hidden="true">
+              <div class="kd-support-art-tile"></div>
+              <img class="kd-support-art-icon" src="assets/menu-konsultasi/headset.svg" width="37" height="37" alt="">
+            </div>
+          </section>
+
+          <section class="kd-types" aria-labelledby="judulJenis">
+            <h2 class="kd-section-title" id="judulJenis">Pilih jenis konsultasi</h2>
+            <div class="kd-type-grid">
+              <a class="kd-type-card" href="pilih-perangkat.html?jenis=kerusakan" data-jenis="kerusakan">
+                <span class="kd-type-icon"><img class="kd-icon" src="assets/menu-konsultasi/wrench.svg" width="20" height="20" alt=""></span>
+                <span class="kd-type-copy">
+                  <span class="kd-type-title">Kerusakan</span>
+                  <span class="kd-type-desc">Cari penyebab &amp; solusi</span>
+                </span>
+              </a>
+              <a class="kd-type-card" href="pilih-perangkat.html?jenis=optimasi" data-jenis="optimasi">
+                <span class="kd-type-icon"><img class="kd-icon" src="assets/menu-konsultasi/gauge.svg" width="20" height="20" alt=""></span>
+                <span class="kd-type-copy">
+                  <span class="kd-type-title">Optimasi performa</span>
+                  <span class="kd-type-desc">Biar makin cepat &amp; ringan</span>
+                </span>
+              </a>
+              <a class="kd-type-card" href="pilih-perangkat.html?jenis=upgrade" data-jenis="upgrade">
+                <span class="kd-type-icon"><img class="kd-icon" src="assets/menu-konsultasi/cpu.svg" width="20" height="20" alt=""></span>
+                <span class="kd-type-copy">
+                  <span class="kd-type-title">Upgrade perangkat</span>
+                  <span class="kd-type-desc">Pilih komponen yang pas</span>
+                </span>
+              </a>
+              <a class="kd-type-card" href="pilih-perangkat.html?jenis=rekomendasi" data-jenis="rekomendasi">
+                <span class="kd-type-icon"><img class="kd-icon" src="assets/menu-konsultasi/shopping-bag.svg" width="20" height="20" alt=""></span>
+                <span class="kd-type-copy">
+                  <span class="kd-type-title">Rekomendasi beli</span>
+                  <span class="kd-type-desc">Sesuai kebutuhan &amp; bujet</span>
+                </span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Figma: "Sidebar" -->
+        <aside class="kd-sidebar">
+          <section class="kd-recent" aria-labelledby="judulTerakhir">
+            <div class="kd-recent-heading">
+              <h2 class="kd-recent-title" id="judulTerakhir">Konsultasi terakhir</h2>
+              <!-- TODO: arahkan ke halaman Riwayat -->
+              <a class="kd-recent-all" href="#riwayat">Lihat semua</a>
+            </div>
+            <!-- TODO: isi dari data riwayat (backend /api/riwayat) -->
+            <a class="kd-recent-card" href="#riwayat">
+              <span class="kd-recent-icon"><img class="kd-icon" src="assets/menu-konsultasi/laptop.svg" width="21" height="21" alt=""></span>
+              <span class="kd-recent-details">
+                <span class="kd-recent-name">Laptop lambat saat startup</span>
+                <span class="kd-recent-meta">Selesai • 28 Sep 2026</span>
+              </span>
+              <img class="kd-icon" src="assets/menu-konsultasi/chevron-right.svg" width="18" height="18" alt="">
+            </a>
+          </section>
+
+          <!-- TODO: hubungkan ke chat teknisi -->
+          <a class="kd-help" href="#bantuan">
+            <span class="kd-help-icon"><img class="kd-icon" src="assets/menu-konsultasi/messages-square.svg" width="17" height="17" alt=""></span>
+            <span class="kd-help-text">Bingung memilih? Tanya teknisi kami</span>
+            <img class="kd-icon" src="assets/menu-konsultasi/arrow-up-right.svg" width="17" height="17" alt="">
+          </a>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/kd-frame.js"></script>
+  <script src="js/konsultasi.js"></script>
+</body>
+</html>
