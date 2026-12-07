@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Perangkat - KompuDoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/konsultasi.css">
+</head>
+<body class="kd-body">
+
+  <!-- Figma: "Pilih perangkat konsultasi" (1440 x 960) -->
+  <div class="kd-frame" data-figma="Pilih perangkat konsultasi">
+
+    <!-- Figma: "bg-blob-blue" & "bg-blob-indigo" -->
+    <img class="kd-blob kd-blob--top" src="assets/pilih-perangkat/bg-blob-blue.svg" width="580" height="580" alt="">
+    <img class="kd-blob kd-blob--bottom" src="assets/pilih-perangkat/bg-blob-indigo.svg" width="500" height="500" alt="">
+
+    <!-- Figma: "Status bar" -->
+    <div class="kd-statusbar" aria-hidden="true">
+      <span class="kd-status-time">9:41</span>
+      <div class="kd-statusbar-icons">
+        <img class="kd-icon" src="assets/pilih-perangkat/ios-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/pilih-perangkat/ios-wifi-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/pilih-perangkat/ios-battery-full.svg" width="23" height="17" alt="">
+      </div>
+    </div>
+
+    <!-- Figma: "Page content" -->
+    <main class="kd-page">
+
+      <div class="kd-topbar">
+        <a class="kd-back" href="konsultasi.html" id="backLink">
+          <img class="kd-icon" src="assets/pilih-perangkat/arrow-left.svg" width="17" height="17" alt="">
+          <span>Kembali</span>
+        </a>
+        <div class="kd-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-label="Langkah 2 dari 3">
+          <span class="kd-progress-label">Langkah 2 dari 3</span>
+          <span class="kd-progress-track"><span class="kd-progress-value"></span></span>
+        </div>
+      </div>
+
+      <div class="kd-question">
+        <!-- Jenis konsultasi yang dipilih di halaman sebelumnya (default sesuai desain: Optimasi performa) -->
+        <div class="kd-chip">
+          <img class="kd-icon kd-chip-icon" id="chipIcon" src="assets/pilih-perangkat/gauge.svg" width="14" height="14" alt="">
+          <span class="kd-chip-label" id="chipLabel">Optimasi performa</span>
+        </div>
+        <h1 class="kd-question-title" id="judulPerangkat">Perangkat apa yang ingin dikonsultasikan?</h1>
+        <p class="kd-question-desc">Pilih satu perangkat supaya kami bisa menyiapkan panduan yang paling tepat.</p>
+      </div>
+
+      <!-- Figma: "Device choices" — Laptop terpilih sesuai desain -->
+      <div class="kd-devices" role="radiogroup" aria-labelledby="judulPerangkat">
+        <button type="button" class="kd-device" role="radio" aria-checked="false" tabindex="-1" data-perangkat="hape">
+          <span class="kd-device-art">
+            <img class="kd-device-decor" src="assets/pilih-perangkat/decoration.svg" width="42" height="42" alt="">
+            <img class="kd-icon kd-device-icon" src="assets/pilih-perangkat/smartphone.svg" width="42" height="42" alt="">
+          </span>
+          <span class="kd-device-copy">
+            <span class="kd-device-title">Hape</span>
+            <span class="kd-device-desc">Android atau iPhone</span>
+          </span>
+          <span class="kd-device-radio">
+            <img class="kd-icon kd-device-check" src="assets/pilih-perangkat/check.svg" width="14" height="14" alt="">
+          </span>
+        </button>
+
+        <button type="button" class="kd-device" role="radio" aria-checked="true" tabindex="0" data-perangkat="laptop">
+          <span class="kd-device-art">
+            <img class="kd-device-decor" src="assets/pilih-perangkat/decoration.svg" width="42" height="42" alt="">
+            <img class="kd-icon kd-device-icon" src="assets/pilih-perangkat/laptop.svg" width="42" height="42" alt="">
+          </span>
+          <span class="kd-device-copy">
+            <span class="kd-device-title">Laptop</span>
+            <span class="kd-device-desc">Windows, macOS, atau Linux</span>
+          </span>
+          <span class="kd-device-radio">
+            <img class="kd-icon kd-device-check" src="assets/pilih-perangkat/check.svg" width="14" height="14" alt="">
+          </span>
+        </button>
+
+        <button type="button" class="kd-device" role="radio" aria-checked="false" tabindex="-1" data-perangkat="komputer">
+          <span class="kd-device-art">
+            <img class="kd-device-decor" src="assets/pilih-perangkat/decoration.svg" width="42" height="42" alt="">
+            <img class="kd-icon kd-device-icon" src="assets/pilih-perangkat/monitor-cog.svg" width="42" height="42" alt="">
+          </span>
+          <span class="kd-device-copy">
+            <span class="kd-device-title">Komputer</span>
+            <span class="kd-device-desc">PC rakitan atau all-in-one</span>
+          </span>
+          <span class="kd-device-radio">
+            <img class="kd-icon kd-device-check" src="assets/pilih-perangkat/check.svg" width="14" height="14" alt="">
+          </span>
+        </button>
+      </div>
+
+      <div class="kd-footer">
+        <button type="button" class="kd-cta" id="lanjutBtn">
+          <span>Lanjutkan</span>
+          <span class="kd-cta-icon"><img class="kd-icon" src="assets/pilih-perangkat/arrow-right.svg" width="17" height="17" alt=""></span>
+        </button>
+        <div class="kd-helper">
+          <img class="kd-icon" src="assets/pilih-perangkat/shield-check.svg" width="14" height="14" alt="">
+          <p class="kd-helper-text">Pilihan bisa diubah kapan saja</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/kd-frame.js"></script>
+  <script src="js/pilih-perangkat.js"></script>
+</body>
+</html>
