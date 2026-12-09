@@ -1,9 +1,11 @@
 const http = require("node:http");
-const { HttpError, userEmail } = require("./http");
+const config = require("./config");
+const { HttpError, authenticate, requireRole } = require("./http");
 
 // Setiap route: { method, path, auth?, handler(ctx) } -> mengembalikan [status, body]
 const routes = [
   ...require("./routes/auth"),
+  ...require("./routes/content"),
   ...require("./routes/konsultasi"),
   ...require("./routes/troubleshooting"),
   ...require("./routes/riwayat"),
@@ -39,9 +41,9 @@ function send(res, status, body) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     // Frontend dibuka dari file:// atau Live Server (origin berbeda), jadi izinkan CORS.
-    "Access-Control-Allow-Origin": process.env.CORS_ORIGIN || "*",
-    "Access-Control-Allow-Headers": "Content-Type, X-User-Email",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Origin": config.corsOrigin,
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
   });
   res.end(json);
 }
@@ -58,11 +60,17 @@ async function handle(req, res) {
 
       const params = {};
       r.keys.forEach((k, i) => { params[k] = decodeURIComponent(m[i + 1]); });
+      // Autentikasi dan role diperiksa sebelum body dibaca.
+      const user = r.auth || r.roles ? authenticate(req) : null;
+      if (user) requireRole(user, r.roles);
+      const hasBody = ["POST", "PUT", "PATCH"].includes(req.method);
       const ctx = {
         params,
         query: Object.fromEntries(url.searchParams),
-        body: req.method === "POST" ? await readJson(req) : {},
-        email: r.auth ? userEmail(req) : null,
+        body: hasBody ? await readJson(req) : {},
+        user,
+        email: user ? user.email : null,
+        token: user ? user.token : null,
       };
       const [status, body] = await r.handler(ctx);
       return send(res, status, body);

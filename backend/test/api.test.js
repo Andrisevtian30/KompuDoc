@@ -1,27 +1,12 @@
-process.env.DB_FILE = ":memory:";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const db = require("../src/db");
+const { setup, call, db } = require("./helpers");
 
 // Stub pencarian internet agar test tidak bergantung pada jaringan
 const troubleshoot = require("../src/troubleshoot");
 troubleshoot.searchSolutions = async (q) => [{ title: "T " + q, solution: "S", score: 1, source: "Super User", url: "http://x" }];
 
-const app = require("../src/app");
-
-let server, base;
-test.before(async () => {
-  await new Promise((r) => { server = app.listen(0, r); });
-  base = `http://localhost:${server.address().port}`;
-});
-test.after(() => server.close());
-
-const call = (path, { email = "a@b.com", method = "GET", body } = {}) =>
-  fetch(base + path, {
-    method,
-    headers: { "Content-Type": "application/json", ...(email && { "X-User-Email": email }) },
-    body: body && JSON.stringify(body),
-  });
+setup();
 
 const laptopForm = {
   merek_model: "Asus VivoBook", os: "Windows 11", gejala: "Lambat / hang",
@@ -40,7 +25,12 @@ test("akun: daftar, login, dan validasi kredensial", async () => {
   const credentials = { email: "akun@kompudoc.test", username: "akunbaru", password: "rahasia123" };
   const registered = await call("/api/auth/register", { method: "POST", email: null, body: credentials });
   assert.equal(registered.status, 201);
-  assert.deepEqual(await registered.json(), { email: credentials.email, username: credentials.username });
+  const reg = await registered.json();
+  assert.equal(reg.email, credentials.email);
+  assert.equal(reg.role, "user");
+  assert.match(reg.token, /^[0-9a-f]{64}$/);
+  // Token tidak disimpan sebagai teks asli
+  assert.equal(db.prepare("SELECT 1 FROM sessions WHERE token_hash = ?").get(reg.token), undefined);
   const stored = db.prepare("SELECT password_hash FROM users WHERE email = ?").get(credentials.email);
   assert.notEqual(stored.password_hash, credentials.password);
 
@@ -49,13 +39,16 @@ test("akun: daftar, login, dan validasi kredensial", async () => {
 
   const loggedIn = await call("/api/auth/login", { method: "POST", email: null, body: credentials });
   assert.equal(loggedIn.status, 200);
-  assert.deepEqual(await loggedIn.json(), { email: credentials.email, username: credentials.username });
+  const login = await loggedIn.json();
+  assert.equal(login.username, credentials.username);
+  assert.equal(login.role, "user");
+  assert.ok(login.token && login.expiresAt);
 
   const usernameLogin = await call("/api/auth/login", {
     method: "POST", email: null, body: { username: credentials.username, password: credentials.password },
   });
   assert.equal(usernameLogin.status, 200);
-  assert.deepEqual(await usernameLogin.json(), { email: credentials.email, username: credentials.username });
+  assert.equal((await usernameLogin.json()).email, credentials.email);
 
   const wrongPassword = await call("/api/auth/login", {
     method: "POST", email: null, body: { ...credentials, password: "passwordsalah" },

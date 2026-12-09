@@ -1,4 +1,8 @@
-// Pembantu kecil pengganti Express: error HTTP dan identifikasi pengguna.
+// Pembantu kecil pengganti Express: error HTTP dan autentikasi token sesi.
+const { createHash, randomBytes } = require("node:crypto");
+const db = require("./db");
+const config = require("./config");
+
 class HttpError extends Error {
   constructor(status, message, extra = {}) {
     super(message);
@@ -7,16 +11,42 @@ class HttpError extends Error {
   }
 }
 
-// API routes still identify users through X-User-Email; use a verified server session or token before production.
-// Simple no spam gitu.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 
-function userEmail(req) {
-  const email = String(req.headers["x-user-email"] || "").trim().toLowerCase();
-  if (!EMAIL_RE.test(email) || email.length > 254) {
-    throw new HttpError(401, "Header X-User-Email tidak ada atau tidak valid.");
-  }
-  return email;
+// Buat token sesi baru; hanya hash-nya yang disimpan di database.
+function createSession(email) {
+  const token = randomBytes(32).toString("hex");
+  const expiresAt = new Date(Date.now() + config.sessionTtlHours * 3600 * 1000).toISOString();
+  db.prepare("INSERT INTO sessions (token_hash, email, expires_at) VALUES (?, ?, ?)")
+    .run(sha256(token), email, expiresAt);
+  return { token, expiresAt };
 }
 
-module.exports = { HttpError, userEmail };
+function revokeToken(token) {
+  db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(sha256(token));
+}
+
+function bearerToken(req) {
+  const match = /^Bearer ([0-9a-f]{64})$/.exec(String(req.headers.authorization || ""));
+  return match ? match[1] : null;
+}
+
+// Mengembalikan { email, username, role, token } dari header Authorization, atau melempar 401.
+function authenticate(req) {
+  const token = bearerToken(req);
+  const user = token && db.prepare(
+    `SELECT u.email, u.username, u.role FROM sessions s JOIN users u ON u.email = s.email
+     WHERE s.token_hash = ? AND s.expires_at > ?`
+  ).get(sha256(token), new Date().toISOString());
+  if (!user) throw new HttpError(401, "Sesi tidak valid atau sudah berakhir. Silakan masuk kembali.");
+  return { ...user, token };
+}
+
+// Pemeriksaan role (RBAC); roles kosong = semua pengguna yang sudah login.
+function requireRole(user, roles) {
+  if (roles && roles.length && !roles.includes(user.role)) {
+    throw new HttpError(403, "Anda tidak memiliki akses untuk tindakan ini.");
+  }
+}
+
+module.exports = { HttpError, authenticate, requireRole, createSession, revokeToken };

@@ -2,6 +2,8 @@
 // Tambah file baru NNN_nama.js dan daftarkan di bawah; jangan ubah migrasi lama.
 const list = [
   ["001_init", require("./001_init")],
+  ["002_roles_sessions", require("./002_roles_sessions")],
+  ["003_content", require("./003_content")],
 ];
 
 function migrate(db) {
