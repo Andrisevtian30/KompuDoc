@@ -1,0 +1,32 @@
+# Blueprint Render untuk backend KompuDoc (REST + WebSocket). Frontend statis ada di Vercel.
+# Disk persisten dibutuhkan karena database SQLite disimpan di file; disk hanya tersedia di plan berbayar
+# dan membatasi layanan ke satu instance (sesuai dengan rate limiter in-memory).
+services:
+  - type: web
+    name: kompudoc-api
+    runtime: node
+    plan: starter
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: kompudoc-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_FILE
+        value: /var/data/kompudoc.db
+      # Isi di dashboard Render (tidak disimpan di repo):
+      - key: CORS_ORIGIN # domain frontend Vercel, mis. https://kompudoc.vercel.app
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
