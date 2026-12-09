@@ -11,10 +11,24 @@ const int = (value, fallback) => {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 };
 
+const nodeEnv = process.env.NODE_ENV || "development";
+const corsOrigins = (process.env.CORS_ORIGIN || "*").split(",").map((o) => o.trim().replace(/\/$/, "")).filter(Boolean);
+if (nodeEnv === "production" && (corsOrigins.includes("*") || !corsOrigins.length)) {
+  throw new Error("CORS_ORIGIN wajib diisi dengan domain frontend (bukan *) saat NODE_ENV=production.");
+}
+
 module.exports = {
+  nodeEnv,
+  isProd: nodeEnv === "production",
   port: int(process.env.PORT, 3000),
   dbFile: process.env.DB_FILE || path.join(__dirname, "..", "data", "kompudoc.db"),
-  corsOrigin: process.env.CORS_ORIGIN || "*",
+  corsOrigins,
+  originAllowed: (origin) => corsOrigins.includes("*") || corsOrigins.includes(origin),
+  // Aktifkan bila di belakang satu reverse proxy (Render/Fly/Vercel) agar IP klien dibaca dari X-Forwarded-For.
+  trustProxy: process.env.TRUST_PROXY === "1",
+  rateLimitPerMin: int(process.env.RATE_LIMIT_PER_MIN, 300),
+  authRateLimit: int(process.env.AUTH_RATE_LIMIT, 20), // login+register per IP per 15 menit
+  loginMaxFails: int(process.env.LOGIN_MAX_FAILS, 5), // gagal login per akun+IP sebelum dikunci 15 menit
   sessionTtlHours: int(process.env.SESSION_TTL_HOURS, 24 * 7),
   // Akun admin pertama dibuat saat start jika kedua variabel ini diisi dan akun belum ada.
   adminEmail: (process.env.ADMIN_EMAIL || "").trim().toLowerCase(),

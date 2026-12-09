@@ -26,7 +26,7 @@ function attach(server) {
 
   server.on("upgrade", (req, socket, head) => {
     const url = new URL(req.url, "http://localhost");
-    const originOk = config.corsOrigin === "*" || req.headers.origin === config.corsOrigin;
+    const originOk = config.corsOrigins.includes("*") || config.originAllowed(req.headers.origin);
     if (url.pathname !== "/ws" || !originOk) { socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => onConnection(ws, Number(url.searchParams.get("tiket"))));
   });

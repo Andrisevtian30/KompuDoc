@@ -19,6 +19,9 @@ function createSession(email) {
   const expiresAt = new Date(Date.now() + config.sessionTtlHours * 3600 * 1000).toISOString();
   db.prepare("INSERT INTO sessions (token_hash, email, expires_at) VALUES (?, ?, ?)")
     .run(sha256(token), email, expiresAt);
+  // Batasi 10 sesi aktif per akun; yang paling lama dicabut.
+  db.prepare(`DELETE FROM sessions WHERE email = ? AND token_hash NOT IN
+    (SELECT token_hash FROM sessions WHERE email = ? ORDER BY created_at DESC, rowid DESC LIMIT 10)`).run(email, email);
   return { token, expiresAt };
 }
 

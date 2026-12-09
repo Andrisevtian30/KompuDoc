@@ -1,5 +1,9 @@
 // Pembantu test: server di port acak dengan database in-memory, dan klien ber-token.
 process.env.DB_FILE = ":memory:";
+// Batas laju dilonggarkan untuk test lain; rate.test.js menimpanya sebelum require helper ini.
+process.env.RATE_LIMIT_PER_MIN ??= "100000";
+process.env.AUTH_RATE_LIMIT ??= "100000";
+process.env.LOGIN_MAX_FAILS ??= "100000";
 const test = require("node:test");
 const db = require("../src/db");
 const app = require("../src/app");
@@ -32,12 +36,12 @@ async function tokenFor(email, role = "user") {
 }
 
 // email: pengguna yang login (null = tanpa login); token menimpa email bila diberikan.
-async function call(path, { email = "a@b.com", role, token, method = "GET", body, headers } = {}) {
+async function call(path, { email = "a@b.com", role, token, method = "GET", body, headers, rawBody, type } = {}) {
   const bearer = token ?? (email ? await tokenFor(email, role) : null);
   return fetch(base + path, {
     method,
-    headers: { "Content-Type": "application/json", ...(bearer && { Authorization: `Bearer ${bearer}` }), ...headers },
-    body: body && JSON.stringify(body),
+    headers: { "Content-Type": type || "application/json", ...(bearer && { Authorization: `Bearer ${bearer}` }), ...headers },
+    body: rawBody ?? (body && JSON.stringify(body)),
   });
 }
 
