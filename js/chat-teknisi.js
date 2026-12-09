@@ -1,55 +1,70 @@
+// ====== Chat dengan teknisi ======
+// Mode demo: pesan disimpan di browser ini (per perangkat) dan belum
+// dikirim ke teknisi.
 (function () {
   var user = window.KD.requireUser();
   if (!user) return;
+
+  var log = document.getElementById("chatLog");
+  var form = document.getElementById("chatForm");
+  var input = document.getElementById("chatInput");
+
+  function showError(message) {
+    var old = log.querySelector(".kd-chat-error");
+    if (old) old.remove();
+    log.append(window.KD.element("p", "kd-chat-error", message));
+    log.scrollTop = log.scrollHeight;
+  }
 
   var current;
   try {
     current = window.KD.current();
   } catch (error) {
-    document.getElementById("chatMessages").textContent = error.message;
+    showError(error.message);
     return;
   }
-  var deviceName = current && current.deviceLabel ? current.deviceLabel : "Belum dipilih";
-  document.getElementById("chatDeviceName").textContent = deviceName;
+  document.getElementById("chatDeviceName").textContent =
+    current && current.deviceLabel ? current.deviceLabel : "Belum dipilih";
 
   var key = "chat-" + (current && current.deviceId ? current.deviceId : "bantuan");
   var messages;
   try {
     messages = window.KD.readList(key);
   } catch (error) {
-    document.getElementById("chatMessages").textContent = error.message;
+    showError(error.message);
     return;
   }
 
-  var panel = document.getElementById("chatMessages");
-  function render() {
-    panel.replaceChildren();
-    var greeting = window.KD.element("p", "kd-chat-greeting", "Halo! Ceritakan kendala yang kamu alami agar teknisi dapat membantu.");
-    panel.append(greeting);
-    messages.forEach(function (message) {
-      var bubble = window.KD.element("p", "kd-chat-bubble kd-chat-bubble--user", message.text);
-      bubble.append(window.KD.element("small", "", new Date(message.createdAt).toLocaleTimeString("id-ID", {
-        hour: "2-digit", minute: "2-digit"
-      })));
-      panel.append(bubble);
-    });
+  function bubble(message) {
+    var row = window.KD.element("div", "kd-chat-msg kd-chat-msg--me");
+    var box = window.KD.element("div", "kd-chat-bubble");
+    var time = new Date(message.createdAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    box.append(
+      window.KD.element("p", "kd-chat-bubble-name", "Kamu · " + time),
+      window.KD.element("p", "kd-chat-bubble-text", message.text)
+    );
+    row.append(box);
+    return row;
   }
-  render();
 
-  document.getElementById("chatForm").addEventListener("submit", function (event) {
+  messages.forEach(function (message) { log.append(bubble(message)); });
+  log.scrollTop = log.scrollHeight;
+
+  form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var input = document.getElementById("chatInput");
     var text = input.value.trim();
     if (!text) return;
-    messages.push({ text: text, createdAt: new Date().toISOString() });
+    var message = { text: text, createdAt: new Date().toISOString() };
     try {
-      window.KD.writeList(key, messages);
-      input.value = "";
-      render();
-      input.focus();
-      panel.scrollTop = panel.scrollHeight;
+      window.KD.writeList(key, messages.concat(message));
     } catch (error) {
-      panel.append(window.KD.element("p", "kd-error-copy", error.message));
+      showError(error.message);
+      return;
     }
+    messages.push(message);
+    log.append(bubble(message));
+    input.value = "";
+    input.focus();
+    log.scrollTop = log.scrollHeight;
   });
 })();

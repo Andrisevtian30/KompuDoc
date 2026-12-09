@@ -6,25 +6,57 @@
   <title>Mencari teknisi - KompuDoc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
-  <link rel="stylesheet" href="css/kd-pages.css">
+  <link rel="stylesheet" href="css/kd-figma.css">
 </head>
-<body class="kd-body kd-app-body">
-  <main class="kd-flow-shell kd-search-shell">
-    <a class="kd-back" href="pilih-perangkat.html"><img class="kd-icon" src="assets/pilih-perangkat/arrow-left.svg" alt=""><span>Kembali</span></a>
-    <section class="kd-search-card">
-      <span class="kd-search-orbit" aria-hidden="true"><img src="assets/menu-konsultasi/headset.svg" alt=""></span>
-      <span class="kd-chip"><span class="kd-chip-label">Langkah 3 dari 3</span></span>
-      <h1>Mencari teknisi</h1>
-      <p class="kd-muted-copy">Kami sedang menyiapkan ruang konsultasi untuk perangkatmu.</p>
-      <div class="kd-search-progress" aria-label="Pencarian teknisi sedang berlangsung"><span></span></div>
-      <div class="kd-search-device" id="searchDevice"></div>
-      <p class="kd-demo-note">Mode demo: pencarian belum terhubung ke layanan teknisi langsung.</p>
-      <a class="kd-primary-button" href="chat-teknisi.html">Lanjut ke ruang konsultasi</a>
-    </section>
-  </main>
+<body class="kd-body">
+
+  <!-- Figma: "Mencari teknisi" (1440 x 960) -->
+  <div class="kd-frame kd-frame--plain" data-figma="Mencari teknisi">
+
+    <div class="kd-glow kd-glow--atas"><img src="assets/alur/cahaya-kuning-atas.svg" width="960" height="960" alt=""></div>
+    <div class="kd-glow kd-glow--bawah"><img src="assets/alur/cahaya-kuning-bawah.svg" width="800" height="800" alt=""></div>
+
+    <div class="kd-statusbar" aria-hidden="true">
+      <span class="kd-status-time">9:41</span>
+      <div class="kd-statusbar-icons">
+        <img class="kd-icon" src="assets/alur/ios-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/alur/ios-wifi-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/alur/ios-battery-full.svg" width="23" height="17" alt="">
+      </div>
+    </div>
+
+    <div class="kd-flow-content">
+      <div class="kd-topbar">
+        <a class="kd-back" id="backLink" href="pilih-perangkat.html">
+          <img class="kd-icon" src="assets/alur/arrow-left.svg" width="17" height="17" alt="">
+          <span>Kembali</span>
+        </a>
+      </div>
+
+      <main class="kd-flow-main">
+        <!-- Figma: "Status pencarian teknisi" -->
+        <section class="kd-search" aria-live="polite">
+          <div class="kd-search-icon"><img class="kd-icon" src="assets/alur/headset-43.svg" width="43" height="43" alt=""></div>
+          <div class="kd-search-msg">
+            <h1 class="kd-search-title">Mencarikanmu teknisi yang available</h1>
+            <p class="kd-search-desc">Tunggu sebentar. Kami sedang mencari teknisi KompuDoc untuk perangkatmu.</p>
+          </div>
+          <div class="kd-search-device">
+            <span class="kd-search-kind" id="searchKind">Laptop</span>
+            <span class="kd-search-name" id="searchName">Lenovo Legion</span>
+          </div>
+          <div class="kd-search-track" role="progressbar" aria-label="Pencarian teknisi sedang berlangsung">
+            <span class="kd-search-value" id="searchValue"></span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
   <script src="js/kd-state.js"></script>
+  <script src="js/kd-frame.js"></script>
   <script src="js/mencari-teknisi.js"></script>
 </body>
 </html>

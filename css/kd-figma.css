@@ -1,0 +1,1555 @@
+/* =========================================================
+   KompuDoc — halaman lanjutan dari Figma
+   Dipakai bersama css/konsultasi.css (token & komponen dasar).
+   Halaman: pilih-model.html (Pilih hape/laptop/komputer),
+            mencari-teknisi.html, chat-teknisi.html,
+            akun.html (Profil, Perangkat saya, Daftarkan perangkat),
+            index.html (Login).
+   Semua ukuran, warna, dan jarak mengikuti frame Figma.
+   Tinggi baris ditulis dalam px karena Figma membulatkan
+   tinggi baris ke piksel (mis. 15px x 138% = 21px).
+   ========================================================= */
+
+:root {
+  --kd-line-2: #e3e6ea;
+  --kd-muted-2: #54575b;
+  --kd-placeholder: rgba(0, 0, 0, 0.4);
+  --kd-error: #b3261e;
+}
+
+/* ---------- Varian frame ---------- */
+
+/* Frame lanjutan di Figma tidak punya garis tepi */
+.kd-frame--plain::after { display: none; }
+
+/* Frame login: 1440 x 1115, garis tepi hitam, tanpa sudut membulat */
+.kd-frame--login {
+  height: 1115px;
+  border-radius: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  padding: 72px 120px;
+}
+
+.kd-frame--login::after {
+  border-color: var(--kd-black);
+  border-radius: 0;
+}
+
+/* Cahaya kuning di latar (ukuran SVG sudah termasuk area blur) */
+.kd-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.kd-glow--atas { left: -380px; top: -380px; }
+.kd-glow--bawah { right: -300px; bottom: -300px; }
+
+input, textarea { font: inherit; color: inherit; margin: 0; }
+
+.kd-frame input:focus-visible {
+  outline: 2px solid var(--kd-black);
+  outline-offset: 2px;
+}
+
+.kd-frame [hidden] { display: none !important; }
+
+.kd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Teks bersama ---------- */
+
+.kd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--kd-accent);
+  color: var(--kd-black);
+  flex: none;
+}
+
+.kd-pill-label {
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.kd-title-32,
+.kd-title-34 {
+  font-family: var(--kd-font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 37px;
+  white-space: nowrap;
+}
+
+.kd-title-34 { font-size: 34px; line-height: 39px; }
+
+.kd-sub-15 {
+  font-family: var(--kd-font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--kd-muted-2);
+  white-space: nowrap;
+}
+
+.kd-h18, .kd-h20, .kd-h21, .kd-h22 {
+  font-family: var(--kd-font-display);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kd-h18 { font-size: 18px; line-height: 21px; }
+.kd-h20 { font-size: 20px; line-height: 23px; }
+.kd-h21 { font-size: 21px; line-height: 24px; }
+.kd-h22 { font-size: 22px; line-height: 26px; }
+
+.kd-desc-14,
+.kd-desc-13 {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--kd-muted-2);
+}
+
+.kd-desc-13 { font-size: 13px; line-height: 18px; }
+
+/* =========================================================
+   ALUR KONSULTASI (Pilih hape/laptop/komputer, Mencari teknisi, Chat)
+   ========================================================= */
+
+.kd-flow-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  padding: 8px 20px 24px;
+  overflow: hidden;
+}
+
+/* Area utama: konten di tengah, bisa digulir bila daftar panjang */
+.kd-flow-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.kd-flow-main > * { margin: auto 0; }
+
+/* Langkah 3 dari 3: track ikut kuning */
+.kd-progress-track--full { background: var(--kd-accent); }
+
+/* ---------- Pilih hape / laptop / komputer ---------- */
+
+.kd-pm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 1024px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-pm-question,
+.kd-chat-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-pm-registered {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-pm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 12px;
+  width: 100%;
+}
+
+.kd-pm-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 1px;
+  height: 120px;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 24px;
+  background: var(--kd-white);
+}
+
+.kd-pm-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--kd-accent);
+}
+
+.kd-pm-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1 0 0;
+  min-width: 1px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.kd-pm-name {
+  width: 100%;
+  font-family: var(--kd-font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.kd-pm-meta {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--kd-muted-2);
+}
+
+.kd-pm-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 999px;
+  background: var(--kd-frame-bg);
+}
+
+.kd-pm-empty {
+  grid-column: 1 / -1;
+  font-family: var(--kd-font-body);
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--kd-muted-2);
+}
+
+.kd-pm-register {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 64px;
+  flex: none;
+  padding: 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 16px;
+  background: var(--kd-white);
+}
+
+.kd-pm-register-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--kd-accent);
+}
+
+.kd-pm-register-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  flex: 1 0 0;
+  min-width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--kd-font-body);
+}
+
+.kd-pm-register-title { font-weight: 700; font-size: 14px; line-height: 19px; }
+.kd-pm-register-desc { font-weight: 400; font-size: 13px; line-height: 18px; color: var(--kd-muted-2); }
+
+.kd-pm-register-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--kd-accent);
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* ---------- Mencari teknisi ---------- */
+
+.kd-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 600px;
+  flex: none;
+  padding: 44px 40px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 24px;
+  background: var(--kd-white);
+}
+
+.kd-search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--kd-accent);
+}
+
+.kd-search-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+
+.kd-search-title {
+  width: 100%;
+  font-family: var(--kd-font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 35px;
+}
+
+.kd-search-desc {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--kd-muted-2);
+}
+
+.kd-search-device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 999px;
+  background: var(--kd-frame-bg);
+  white-space: nowrap;
+  font-family: var(--kd-font-body);
+}
+
+.kd-search-kind { font-weight: 400; font-size: 14px; line-height: normal; color: var(--kd-muted-2); }
+.kd-search-name { font-weight: 700; font-size: 17px; line-height: 23px; }
+
+.kd-search-track {
+  display: flex;
+  align-items: flex-start;
+  width: 194px;
+  height: 6px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--kd-line-2);
+}
+
+.kd-search-value {
+  width: 78px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--kd-accent);
+}
+
+.kd-search-value.is-filling {
+  width: 194px;
+  transition: width 2.6s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-search-value.is-filling { transition: none; }
+}
+
+/* ---------- Chat dengan teknisi ---------- */
+
+.kd-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 1120px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-chat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 470px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 24px;
+  background: var(--kd-white);
+}
+
+.kd-chat-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 86px;
+  flex: none;
+  padding: 0 22px;
+  overflow: hidden;
+}
+
+.kd-tile-46,
+.kd-tile-34 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  background: var(--kd-accent);
+}
+
+.kd-tile-46 { width: 46px; height: 46px; border-radius: 14px; }
+.kd-tile-34 { width: 34px; height: 34px; border-radius: 11px; }
+
+.kd-chat-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1 0 0;
+  min-width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kd-chat-name-title { font-family: var(--kd-font-display); font-weight: 700; font-size: 21px; line-height: 24px; }
+.kd-chat-name-role { font-family: var(--kd-font-body); font-size: 13px; line-height: 18px; color: var(--kd-muted-2); }
+
+.kd-chat-divider {
+  width: 100%;
+  height: 1px;
+  flex: none;
+  background: var(--kd-line-2);
+}
+
+.kd-chat-log {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  padding: 22px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--kd-frame-bg);
+}
+
+.kd-chat-day {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--kd-muted-2);
+  text-align: center;
+}
+
+.kd-chat-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  flex: none;
+}
+
+.kd-chat-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 415px;
+  max-width: 100%;
+  padding: 12px 16px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 16px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  overflow-wrap: anywhere;
+}
+
+.kd-chat-bubble-name { font-weight: 700; font-size: 12px; line-height: 17px; white-space: nowrap; }
+.kd-chat-bubble-text { width: 100%; font-weight: 400; font-size: 15px; line-height: 21px; }
+
+/* Pesan dari pengguna (tidak ada di Figma; memakai token yang sama) */
+.kd-chat-msg--me { justify-content: flex-end; }
+.kd-chat-msg--me .kd-chat-bubble {
+  width: auto;
+  max-width: 415px;
+  border-color: var(--kd-accent);
+  background: var(--kd-accent);
+}
+.kd-chat-msg--me .kd-chat-bubble-name { color: rgba(0, 0, 0, 0.6); font-weight: 600; }
+
+.kd-chat-compose {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 72px;
+  flex: none;
+  padding: 0 18px;
+  overflow: hidden;
+}
+
+.kd-chat-input {
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 12px;
+  background: var(--kd-frame-bg);
+  font-family: var(--kd-font-body);
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--kd-black);
+}
+
+.kd-chat-input::placeholder { color: var(--kd-muted-2); opacity: 1; }
+
+.kd-chat-send {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  flex: none;
+  padding: 0 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--kd-accent);
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.kd-chat-error {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--kd-error);
+}
+
+.kd-chat-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 290px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-chat-device {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--kd-black);
+  color: var(--kd-white);
+  font-family: var(--kd-font-body);
+}
+
+.kd-chat-device-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--kd-accent);
+}
+
+.kd-chat-device-label { font-weight: 500; font-size: 13px; line-height: 18px; white-space: nowrap; }
+.kd-chat-device-name { max-width: 100%; font-weight: 700; font-size: 17px; line-height: 23px; overflow-wrap: anywhere; }
+
+.kd-chat-tips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 18px 20px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 20px;
+  background: var(--kd-white);
+}
+
+/* =========================================================
+   AKUN (Profil, Perangkat saya, Daftarkan perangkat)
+   ========================================================= */
+
+.kd-akun-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  padding: 24px 32px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.kd-akun-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 45px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.kd-brand-name {
+  font-family: var(--kd-font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.kd-tile-42 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--kd-accent);
+}
+
+.kd-akun-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 1040px;
+  flex: none;
+}
+
+.kd-tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 15px;
+  background: var(--kd-white);
+}
+
+.kd-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--kd-muted-2);
+  white-space: nowrap;
+}
+
+.kd-tab[aria-current="page"] {
+  background: var(--kd-accent);
+  font-weight: 700;
+  color: var(--kd-black);
+}
+
+.kd-akun-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.kd-akun-titlerow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  flex: none;
+  padding: 0 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.kd-btn--yellow { background: var(--kd-accent); }
+.kd-btn--line { border: 1px solid var(--kd-line-2); }
+
+/* Tautan kembali ke alur konsultasi (status tersembunyi di Figma) */
+.kd-btn--back-flow {
+  height: 35px;
+  padding: 0 13px;
+  border-radius: 10px;
+}
+
+/* Konfirmasi setelah perangkat disimpan (status tersembunyi di Figma) */
+.kd-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 37px;
+  padding: 0 13px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 12px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.kd-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 24px;
+  background: var(--kd-white);
+}
+
+/* Profil */
+.kd-profile-row,
+.kd-form-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-profile-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 0 0;
+  min-width: 1px;
+  overflow: hidden;
+}
+
+.kd-profile-main > .kd-card { width: 100%; }
+
+.kd-profile-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 328px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-profile-side > .kd-card { width: 100%; }
+
+.kd-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--kd-black);
+}
+
+.kd-identity-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: 1.333px solid var(--kd-line);
+  border-radius: 28px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 18.667px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-identity-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 1px;
+  overflow: hidden;
+  color: var(--kd-white);
+  white-space: nowrap;
+}
+
+.kd-identity-name { font-family: var(--kd-font-display); font-weight: 700; font-size: 25px; line-height: 29px; }
+.kd-identity-role { font-family: var(--kd-font-body); font-size: 14px; line-height: 19px; }
+
+.kd-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 58px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-info-copy,
+.kd-dev-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--kd-font-body);
+}
+
+.kd-info-label { font-weight: 500; font-size: 13px; line-height: 18px; color: var(--kd-muted-2); }
+.kd-info-value { font-weight: 700; font-size: 15px; line-height: 21px; }
+
+/* Perangkat saya */
+.kd-dev-groups {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-dev-groups > .kd-card { flex: 1 0 0; min-width: 1px; }
+
+.kd-dev-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 60px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-dev-copy { flex: 1 0 0; }
+.kd-dev-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-size: 15px; line-height: 21px; }
+.kd-dev-meta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--kd-muted-2); }
+
+.kd-dev-empty {
+  font-family: var(--kd-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--kd-muted-2);
+}
+
+/* Tombol hapus hanya muncul saat baris disorot/difokus agar tampilan tetap sama dengan Figma */
+.kd-dev-remove {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--kd-error);
+  opacity: 0;
+}
+
+.kd-dev-row:hover .kd-dev-remove,
+.kd-dev-remove:focus-visible { opacity: 1; }
+
+/* Daftarkan perangkat */
+.kd-form-card { flex: 1 0 0; min-width: 1px; }
+
+.kd-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 1px;
+  overflow: hidden;
+}
+
+.kd-field-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-field-pair > .kd-field { flex: 1 0 0; }
+
+.kd-field-label {
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.kd-kind-chips {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.kd-kind-chip {
+  display: flex;
+  align-items: center;
+  padding: 8px 13px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 10px;
+  background: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  overflow: hidden;
+  border: 1px solid var(--kd-line-2);
+  border-radius: 12px;
+  background: var(--kd-frame-bg);
+  font-family: var(--kd-font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--kd-black);
+  white-space: nowrap;
+}
+
+.kd-input::placeholder { color: var(--kd-muted-2); opacity: 1; }
+
+.kd-form-error {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--kd-error);
+}
+
+.kd-form-error:empty { display: none; }
+
+.kd-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kd-btn-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 205px;
+  height: 48px;
+  flex: none;
+  padding: 0 24px;
+  border: 1px solid var(--kd-black);
+  border-radius: 10px;
+  background: var(--kd-accent);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 300px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-guide > .kd-card { width: 100%; }
+
+/* Navigasi bawah halaman akun (di Figma berada di bawah frame) */
+.kd-akun-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 80px;
+  flex: none;
+  padding: 12px 32px;
+  overflow: hidden;
+  background: var(--kd-white);
+  box-shadow: inset 0 0 0 1px var(--kd-line), 0 -6px 22px 0 rgba(0, 0, 0, 0.08);
+}
+
+.kd-anav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  flex: none;
+}
+
+.kd-anav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--kd-white);
+}
+
+.kd-anav-icon--line { box-shadow: inset 0 0 0 1px var(--kd-line); }
+.kd-anav-icon--active { background: var(--kd-accent); }
+
+.kd-anav-label {
+  font-family: var(--kd-font-body);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: normal;
+  color: var(--kd-muted);
+  white-space: nowrap;
+}
+
+.kd-anav-label--grey { color: var(--kd-muted-2); }
+.kd-anav-label--active { font-weight: 700; color: var(--kd-black); }
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+/* Garis latar: 12 garis horizontal dibagi rata (Figma "decorative-grid") */
+.kd-login-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.kd-login-grid-line {
+  position: relative;
+  width: 100%;
+  height: 0;
+  flex: none;
+}
+
+.kd-login-grid-line img {
+  position: absolute;
+  inset: -1px 0 0 0;
+  width: 100%;
+  height: 1px;
+}
+
+.kd-login {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 720px;
+  flex: none;
+}
+
+.kd-login-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.kd-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kd-login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--kd-black);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
+
+.kd-login-logo-box,
+.kd-login-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-login-logo-box { width: 24px; height: 24px; }
+.kd-login-icon { width: 20px; height: 20px; }
+
+.kd-login-name {
+  font-family: var(--kd-font-display);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-login-tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  line-height: normal;
+  text-align: center;
+}
+
+.kd-login-tagline-main { width: 100%; font-family: var(--kd-font-display); font-weight: 500; font-size: 18px; }
+.kd-login-tagline-sub { width: 100%; font-family: var(--kd-font-body); font-size: 14px; color: var(--kd-muted); }
+
+.kd-login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  width: 100%;
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--kd-white);
+  box-shadow: inset 0 0 0 1px var(--kd-line);
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.08));
+}
+
+.kd-login-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  line-height: normal;
+}
+
+.kd-login-title { width: 100%; font-family: var(--kd-font-display); font-weight: 700; font-size: 24px; }
+.kd-login-subtitle { width: 100%; font-family: var(--kd-font-body); font-size: 14px; color: var(--kd-muted); }
+
+.kd-login-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.kd-login-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.kd-login-label {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: normal;
+}
+
+.kd-login-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--kd-white);
+  box-shadow: inset 0 0 0 1px var(--kd-line);
+}
+
+.kd-login-input.is-invalid { box-shadow: inset 0 0 0 1px var(--kd-error); }
+
+.kd-login-input input {
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--kd-font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: normal;
+}
+
+.kd-login-input input::placeholder { color: var(--kd-placeholder); opacity: 1; }
+.kd-login-input input:focus-visible { outline: none; }
+.kd-login-input:focus-within { box-shadow: inset 0 0 0 1px var(--kd-black); }
+
+.kd-login-eye { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; }
+
+.kd-login-err {
+  font-family: var(--kd-font-body);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--kd-error);
+}
+
+.kd-login-err:empty { display: none; }
+
+.kd-login-utils {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.kd-login-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--kd-font-body);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-login-toggle { display: block; width: 38px; height: 20px; flex: none; }
+
+/* Saat "Remember Me" dimatikan: aset toggle dicerminkan dan dibuat abu-abu */
+.kd-login-remember[aria-checked="false"] .kd-login-toggle {
+  transform: scaleX(-1);
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.kd-login-link {
+  font-family: var(--kd-font-body);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-login-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  flex: none;
+  padding: 0 24px;
+  border: 1px solid var(--kd-black);
+  border-radius: 10px;
+  background: var(--kd-accent);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+  font-family: var(--kd-font-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-login-cta:disabled { cursor: progress; opacity: 0.7; }
+
+.kd-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.kd-login-divider-line {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 0;
+}
+
+.kd-login-divider-line img {
+  position: absolute;
+  inset: -1px 0 0 0;
+  width: 100%;
+  height: 1px;
+}
+
+.kd-login-divider-text {
+  font-family: var(--kd-font-body);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: normal;
+  color: var(--kd-placeholder);
+  white-space: nowrap;
+}
+
+.kd-login-oauth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--kd-white);
+  box-shadow: inset 0 0 0 1px var(--kd-line);
+  font-family: var(--kd-font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-login-switch {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-size: 14px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.kd-login-switch-prompt { color: var(--kd-muted); }
+.kd-login-switch-btn { font-weight: 600; }
+
+.kd-login-message {
+  width: 100%;
+  font-family: var(--kd-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--kd-error);
+  text-align: center;
+}
+
+.kd-login-message:empty { display: none; }
+
+.kd-login-support {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--kd-accent);
+  box-shadow: inset 0 0 0 1px var(--kd-black);
+  text-align: left;
+}
+
+.kd-login-support-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1 0 0;
+  min-width: 1px;
+  line-height: normal;
+}
+
+.kd-login-support-title { width: 100%; font-family: var(--kd-font-display); font-weight: 700; font-size: 14px; }
+.kd-login-support-desc { width: 100%; font-family: var(--kd-font-body); font-size: 13px; color: var(--kd-muted); }
+
+.kd-login-chevron,
+.kd-login-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  overflow: hidden;
+}
+
+.kd-login-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  max-width: 600px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--kd-black);
+  color: var(--kd-white);
+  font-family: var(--kd-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  transform: translateX(-50%);
+}
+
+.kd-login-toast:empty { display: none; }
