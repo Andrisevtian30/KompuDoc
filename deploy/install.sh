@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Memasang backend KompuDoc sebagai layanan systemd (user) di PC ini. Aman dijalankan ulang.
-# Variabel opsional: ROOT (default /mnt/ssd/kompudoc), PORT (default 3100), CORS_ORIGIN.
+# Variabel opsional: ROOT (default /mnt/ssd/kompudoc), PORT (default 3700), CORS_ORIGIN.
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,7 +26,7 @@ if [ ! -f "$ENV_FILE" ]; then
   umask 077
   cat > "$ENV_FILE" <<ENV
 NODE_ENV=production
-PORT=${PORT:-3100}
+PORT=${PORT:-3700}
 HOST=127.0.0.1
 TRUST_PROXY=1
 DB_FILE=$DATA_DIR/kompudoc.db
@@ -43,4 +43,4 @@ for f in kompudoc.service kompudoc-backup.service kompudoc-backup.timer; do
 done
 systemctl --user daemon-reload
 systemctl --user enable --now kompudoc.service kompudoc-backup.timer
-echo "Layanan aktif. Cek: systemctl --user status kompudoc  |  curl http://127.0.0.1:${PORT:-3100}/api/health"
+echo "Layanan aktif. Cek: systemctl --user status kompudoc  |  curl http://127.0.0.1:${PORT:-3700}/api/health"

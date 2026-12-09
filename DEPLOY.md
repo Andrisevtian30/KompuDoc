@@ -1,41 +1,59 @@
 # Deployment KompuDoc (tugas #15)
 
-Arsitektur: **frontend statis di Vercel**, **backend (REST + WebSocket) di Render**. WebSocket tidak bisa berjalan di Vercel serverless, dan database SQLite butuh disk persisten, jadi backend dipisah.
+Arsitektur: **frontend statis di Vercel**, **backend (REST + WebSocket + SQLite) di PC pengembang**, dipublikasikan lewat **Tailscale Funnel** (HTTPS/WSS gratis, tanpa port-forward dan tanpa domain).
 
 ```
 Browser ──https──> Vercel (HTML/CSS/JS statis)
-Browser ──https/wss──> Render (backend Node + ws + SQLite di disk /var/data)
+Browser ──https/wss──> Tailscale Funnel ──> 127.0.0.1:3700 (systemd: kompudoc.service)
+                                              └─ SQLite di /mnt/ssd/kompudoc/data
 ```
 
-## 1. Backend di Render
+Vercel serverless tidak bisa menjalankan WebSocket maupun menyimpan file SQLite, jadi backend dipisah. Tersedia opsi hosting gratis lain (mis. VM Oracle Always Free) bila PC tidak bisa menyala terus; kode backend sama, hanya cara menjalankannya yang berbeda.
 
-1. Render → **New → Blueprint** → pilih repo ini. `render.yaml` membuat layanan `kompudoc-api` (plan Starter + disk 1 GB; disk hanya ada di plan berbayar).
-2. Isi environment variable yang `sync: false`:
-   | Variabel | Nilai |
-   |---|---|
-   | `CORS_ORIGIN` | Domain frontend, mis. `https://kompudoc.vercel.app` (boleh beberapa, pisahkan koma). Wajib: server menolak start jika kosong/`*` di produksi |
-   | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Akun admin pertama (password kuat) |
-3. Variabel lain sudah di `render.yaml`: `NODE_ENV=production`, `TRUST_PROXY=1` (wajib di balik proxy Render), `DB_FILE=/var/data/kompudoc.db`.
-4. Setelah deploy, cek `https://<layanan>.onrender.com/api/health` → `{"ok":true}`. Setelah admin terbentuk, hapus `ADMIN_PASSWORD` dari dashboard.
-5. HTTPS dan sertifikat SSL disediakan otomatis oleh Render (domain kustom: Settings → Custom Domains).
+## 1. Backend di PC (sekali pasang)
 
-## 2. Frontend di Vercel
+```bash
+git clone https://github.com/Andrisevtian30/KompuDoc && cd KompuDoc
+CORS_ORIGIN=https://<domain-vercel> bash deploy/install.sh
+```
 
-1. Vercel → **Add New Project** → import repo ini. Framework preset: **Other**; tanpa build command; output directory: `.` (root). Pengaturan header keamanan ada di `vercel.json`, dan `.vercelignore` mengecualikan folder `backend`.
-2. Setiap push ke `main` otomatis dideploy (continuous deployment); PR mendapat preview.
-3. Buka `js/config.js` dan samakan `PRODUCTION_API` dengan URL layanan Render. Bila memakai domain kustom selain `*.onrender.com`, tambahkan juga ke `connect-src` di `vercel.json`.
-4. Salin domain Vercel ke `CORS_ORIGIN` di Render (langkah 1.2), lalu redeploy backend.
+`deploy/install.sh` membuat salinan produksi di `/mnt/ssd/kompudoc/app`, folder data/backup, file rahasia `~/.config/kompudoc/backend.env` (termasuk `ADMIN_PASSWORD` acak), dan mengaktifkan layanan systemd **user** `kompudoc.service` (restart otomatis, sandbox, jalan walau tidak login karena linger) serta timer backup harian 03:30 (`kompudoc-backup.timer`, 14 salinan terakhir di `/mnt/ssd/kompudoc/backups`).
 
-## 3. Uji setelah go-live
+Periksa: `systemctl --user status kompudoc` dan `curl http://127.0.0.1:3700/api/health` → `{"ok":true}`.
+Ubah konfigurasi di `~/.config/kompudoc/backend.env` lalu `systemctl --user restart kompudoc`. Login admin: username `admin`, email dan password dari file itu.
 
-- [ ] `GET /api/health` di backend → 200
-- [ ] Daftar akun dan login dari domain Vercel (tidak ada error CORS di console)
-- [ ] Login admin → ubah role satu akun jadi `teknisi` → buat konsultasi sebagai user, ambil sebagai teknisi, kirim chat (WebSocket `wss://`)
-- [ ] Redeploy backend lalu cek data (akun, tiket) masih ada → membuktikan disk persisten bekerja
-- [ ] Header keamanan terlihat di respons Vercel dan Render
+## 2. Publikasi lewat Tailscale Funnel
 
-## Catatan
+1. Sekali saja: aktifkan Funnel untuk mesin ini di tautan yang ditampilkan `tailscale funnel` (admin console Tailscale).
+2. `tailscale funnel --bg 3700` — tetap aktif setelah reboot. Cek dengan `tailscale funnel status`.
+3. URL publik: `https://<nama-mesin>.<tailnet>.ts.net`. Salin ke `PRODUCTION_API` di `js/config.js` (bila berbeda) dan pastikan `connect-src` di `vercel.json` mencakupnya.
+4. Setelah URL jadi, uji `https://<url>/api/health` dari jaringan lain (mis. data seluler).
 
-- Satu instance saja (disk persisten + rate limiter in-memory). Jangan scale ke banyak instance tanpa memindah database dan pembatas laju.
-- Backup: SQLite ada di `/var/data/kompudoc.db`; aktifkan Render Disk Snapshots atau salin berkala. Backup otomatis database adalah tugas #11 (Andriy).
-- Plan gratis Render tidak punya disk dan tidur saat idle, sehingga data hilang dan chat putus; tidak cocok untuk produksi.
+`TRUST_PROXY=1` sudah diset karena Funnel meneruskan IP klien lewat `X-Forwarded-For`; tanpa itu semua pengunjung dianggap satu IP oleh pembatas laju.
+
+## 3. Frontend di Vercel
+
+1. Vercel → **Add New Project** → import repo → preset **Other**, tanpa build command, output directory `.`. Header keamanan ada di `vercel.json`; `.vercelignore` mengecualikan `backend/`.
+2. Setiap push ke `main` otomatis dideploy; PR mendapat preview. HTTPS/SSL otomatis dari Vercel.
+3. Salin domain Vercel ke `CORS_ORIGIN` di `~/.config/kompudoc/backend.env` lalu `systemctl --user restart kompudoc`.
+
+## 4. Operasional
+
+- Perbarui backend: `bash /mnt/ssd/kompudoc/app/deploy/update.sh` (tarik kode, `npm ci`, restart, cek kesehatan).
+- Log: `journalctl --user -u kompudoc -f`.
+- Backup manual: `systemctl --user start kompudoc-backup`. Pulihkan dengan menghentikan layanan dan menyalin salinan ke `kompudoc.db`. Backup ada di disk yang sama; salin berkala ke tempat lain.
+- Setelah akun admin berfungsi, ganti `ADMIN_PASSWORD` atau hapus baris itu dari `backend.env`.
+
+## 5. Uji setelah go-live
+
+- [ ] `https://<url>/api/health` → 200 dari jaringan lain
+- [ ] Daftar akun dan login dari domain Vercel (tidak ada error CORS)
+- [ ] Login admin → jadikan satu akun teknisi → buat konsultasi sebagai user, ambil sebagai teknisi, kirim chat lewat `wss://`
+- [ ] `sudo reboot` (atau restart layanan) lalu cek data masih ada
+- [ ] Header keamanan terlihat di respons Vercel dan backend
+
+## Batasan
+
+- Situs hanya hidup selama PC menyala, terhubung internet, dan tidak hang. Jangan dimatikan atau di-suspend saat penilaian.
+- Satu instance saja (SQLite + pembatas laju in-memory).
+- Funnel membatasi bandwidth dan bukan untuk trafik besar; cukup untuk demo/penilaian.
