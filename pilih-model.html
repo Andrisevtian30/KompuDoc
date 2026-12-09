@@ -6,33 +6,78 @@
   <title>Pilih perangkat terdaftar - KompuDoc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
-  <link rel="stylesheet" href="css/kd-pages.css">
+  <link rel="stylesheet" href="css/kd-figma.css">
 </head>
-<body class="kd-body kd-app-body">
-  <main class="kd-flow-shell">
-    <header class="kd-flow-topbar">
-      <a class="kd-back" href="pilih-perangkat.html"><img class="kd-icon" src="assets/pilih-perangkat/arrow-left.svg" alt=""><span>Kembali</span></a>
-      <div class="kd-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-label="Langkah 3 dari 3">
-        <span class="kd-progress-label">Langkah 3 dari 3</span>
-        <span class="kd-progress-track"><span class="kd-progress-value kd-progress-value--complete"></span></span>
+<body class="kd-body">
+
+  <!-- Figma: "Pilih hape" / "Pilih laptop" / "Pilih komputer" (1440 x 960) — Langkah 3 dari 3 -->
+  <div class="kd-frame kd-frame--plain" data-figma="Pilih hape / Pilih laptop / Pilih komputer">
+
+    <!-- Figma: "Cahaya kuning" -->
+    <div class="kd-glow kd-glow--atas"><img src="assets/alur/cahaya-kuning-atas.svg" width="960" height="960" alt=""></div>
+    <div class="kd-glow kd-glow--bawah"><img src="assets/alur/cahaya-kuning-bawah.svg" width="800" height="800" alt=""></div>
+
+    <!-- Figma: "Status bar" -->
+    <div class="kd-statusbar" aria-hidden="true">
+      <span class="kd-status-time">9:41</span>
+      <div class="kd-statusbar-icons">
+        <img class="kd-icon" src="assets/alur/ios-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/alur/ios-wifi-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/alur/ios-battery-full.svg" width="23" height="17" alt="">
       </div>
-    </header>
-    <section class="kd-flow-intro">
-      <span class="kd-chip"><span class="kd-chip-label" id="deviceTypeLabel">Perangkat</span></span>
-      <h1 class="kd-question-title" id="deviceQuestion">Pilih perangkat yang ingin dikonsultasikan</h1>
-      <p class="kd-question-desc">Pilih perangkat terdaftar atau tambahkan perangkat baru.</p>
-    </section>
-    <section class="kd-model-list" id="deviceList" aria-live="polite"></section>
-    <div class="kd-flow-footer">
-      <button class="kd-cta" id="startSearch" type="button" disabled>
-        <span>Lanjutkan</span><span class="kd-cta-icon"><img class="kd-icon" src="assets/pilih-perangkat/arrow-right.svg" alt=""></span>
-      </button>
-      <a class="kd-inline-link" id="addDeviceLink" href="akun.html?view=add-device">+ Daftarkan perangkat baru</a>
     </div>
-  </main>
+
+    <!-- Figma: "Konten konsultasi" -->
+    <div class="kd-flow-content">
+      <div class="kd-topbar">
+        <a class="kd-back" id="backLink" href="pilih-perangkat.html">
+          <img class="kd-icon" src="assets/alur/arrow-left.svg" width="17" height="17" alt="">
+          <span>Kembali</span>
+        </a>
+        <div class="kd-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-label="Langkah 3 dari 3">
+          <span class="kd-progress-label">Langkah 3 dari 3</span>
+          <span class="kd-progress-track kd-progress-track--full"><span class="kd-progress-value"></span></span>
+        </div>
+      </div>
+
+      <!-- Figma: "Area utama" -->
+      <main class="kd-flow-main">
+        <div class="kd-pm">
+          <div class="kd-pm-question">
+            <span class="kd-pill">
+              <img class="kd-icon" id="kindIcon" src="assets/alur/smartphone-15.svg" width="15" height="15" alt="">
+              <span class="kd-pill-label" id="kindLabel">Hape</span>
+            </span>
+            <h1 class="kd-title-32" id="kindQuestion">Hape mana yang ingin dikonsultasikan?</h1>
+            <p class="kd-sub-15">Pilih salah satu perangkat yang sudah kamu daftarkan.</p>
+          </div>
+
+          <section class="kd-pm-registered" aria-labelledby="judulTerdaftar">
+            <h2 class="kd-h20" id="judulTerdaftar">Perangkat terdaftar</h2>
+            <!-- Kartu perangkat diisi oleh js/pilih-model.js dari daftar perangkat akun -->
+            <div class="kd-pm-grid" id="deviceList" aria-live="polite"></div>
+          </section>
+
+          <div class="kd-pm-register">
+            <span class="kd-pm-register-icon"><img class="kd-icon" src="assets/alur/circle-check-18.svg" width="18" height="18" alt=""></span>
+            <div class="kd-pm-register-copy">
+              <p class="kd-pm-register-title">Perangkatmu belum ada?</p>
+              <p class="kd-pm-register-desc">Tambahkan perangkat dari tab Perangkat saya.</p>
+            </div>
+            <a class="kd-pm-register-btn" id="devicesLink" href="akun.html?view=devices">
+              <span>Perangkat saya</span>
+              <img class="kd-icon" src="assets/alur/chevron-right-15.svg" width="15" height="15" alt="">
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
   <script src="js/kd-state.js"></script>
+  <script src="js/kd-frame.js"></script>
   <script src="js/pilih-model.js"></script>
 </body>
 </html>

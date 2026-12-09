@@ -6,53 +6,136 @@
   <title>Login - KompuDoc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/konsultasi.css">
+  <link rel="stylesheet" href="css/kd-figma.css">
 </head>
-<body class="auth-page">
+<body class="kd-body">
 
-  <div class="blotch blotch-1"></div>
-  <div class="blotch blotch-2"></div>
-  <!-- <div class="blotch blotch-mid"></div> -->
+  <!-- Figma: "kompudoc-login" (1440 x 1115) -->
+  <div class="kd-frame kd-frame--login" data-figma="kompudoc-login" data-lebar="1440" data-tinggi="1115">
 
-  <main class="card auth-card">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">K</span>
-      <h1>Kompu<span>Doc</span></h1>
-      <p>Teman andal untuk perangkatmu</p>
+    <!-- Figma: "bg-blob-blue" & "bg-blob-indigo" -->
+    <div class="kd-glow kd-glow--atas"><img src="assets/login/cahaya-kuning-atas.svg" width="960" height="960" alt=""></div>
+    <div class="kd-glow kd-glow--bawah"><img src="assets/login/cahaya-kuning-bawah.svg" width="800" height="800" alt=""></div>
+
+    <!-- Figma: "decorative-grid" -->
+    <div class="kd-login-grid" aria-hidden="true">
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
+      <div class="kd-login-grid-line"><img src="assets/login/garis-latar.svg" width="1440" height="1" alt=""></div>
     </div>
 
-    <form id="loginForm" novalidate>
-      <div class="field" id="emailField" hidden>
-        <label for="email">Email</label>
-        <input id="email" type="email" placeholder="nama@email.com" autocomplete="email">
-        <small class="err" id="emailErr"></small>
-      </div>
-
-      <div class="field">
-        <label for="username">Username</label>
-        <input id="username" type="text" placeholder="Masukkan username" autocomplete="username">
-        <small class="err" id="usernameErr"></small>
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-        <div class="pw-wrap">
-          <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password">
-          <button type="button" class="pw-toggle" id="pwToggle">Lihat</button>
+    <!-- Figma: "content-container" -->
+    <main class="kd-login">
+      <header class="kd-login-head">
+        <div class="kd-login-brand">
+          <span class="kd-login-logo">
+            <span class="kd-login-logo-box"><img src="assets/login/database-search.svg" width="22" height="22" alt=""></span>
+          </span>
+          <h1 class="kd-login-name">KompuDoc</h1>
         </div>
-        <small class="err" id="passwordErr"></small>
-      </div>
+        <div class="kd-login-tagline">
+          <p class="kd-login-tagline-main">Solusi Cepat untuk Masalah Komputer Anda</p>
+          <p class="kd-login-tagline-sub">Konsultasi IT, perbaikan software &amp; optimasi performa online</p>
+        </div>
+      </header>
 
-      <button type="button" class="forgot-password" id="forgotPassword">Lupa kata sandi?</button>
-      <button type="submit" class="btn auth-submit">Masuk</button>
-      <p class="auth-switch-copy"><span id="authPrompt">Belum punya akun?</span> <button type="button" class="auth-switch" id="authSwitch">Daftar sekarang</button></p>
-      <small class="auth-message" id="authMessage" role="status" aria-live="polite"></small>
-    </form>
-  </main>
+      <!-- Figma: "login-card" -->
+      <form class="kd-login-card" id="loginForm" novalidate>
+        <div class="kd-login-title-block">
+          <h2 class="kd-login-title" id="authTitle">Masuk ke Akun</h2>
+          <p class="kd-login-subtitle" id="authSubtitle">Silakan masukkan kredensial Anda untuk memulai sesi troubleshooting</p>
+        </div>
 
-  <div class="auth-toast" id="authToast" role="status" aria-live="polite"></div>
+        <div class="kd-login-fields">
+          <!-- Hanya tampil saat mendaftar akun baru -->
+          <div class="kd-login-field" id="emailField" hidden>
+            <label class="kd-login-label" for="email">Email</label>
+            <div class="kd-login-input" id="emailWrap">
+              <span class="kd-login-icon"><img src="assets/login/user.svg" width="18" height="18" alt=""></span>
+              <input id="email" type="email" placeholder="Masukkan email Anda..." autocomplete="email">
+            </div>
+            <small class="kd-login-err" id="emailErr"></small>
+          </div>
+
+          <div class="kd-login-field">
+            <label class="kd-login-label" for="username">Username</label>
+            <div class="kd-login-input" id="usernameWrap">
+              <span class="kd-login-icon"><img src="assets/login/user.svg" width="18" height="18" alt=""></span>
+              <input id="username" type="text" placeholder="Masukkan username Anda..." autocomplete="username">
+            </div>
+            <small class="kd-login-err" id="usernameErr"></small>
+          </div>
+
+          <div class="kd-login-field">
+            <label class="kd-login-label" for="password">Password</label>
+            <div class="kd-login-input" id="passwordWrap">
+              <span class="kd-login-icon"><img src="assets/login/lock.svg" width="18" height="18" alt=""></span>
+              <input id="password" type="password" placeholder="Masukkan kata sandi..." autocomplete="current-password">
+              <button type="button" class="kd-login-eye" id="pwToggle" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                <img src="assets/login/eye.svg" width="18" height="18" alt="">
+              </button>
+            </div>
+            <small class="kd-login-err" id="passwordErr"></small>
+          </div>
+        </div>
+
+        <div class="kd-login-utils">
+          <button type="button" class="kd-login-remember" id="rememberMe" role="switch" aria-checked="true">
+            <img class="kd-login-toggle" src="assets/login/toggle-switch.svg" width="38" height="20" alt="">
+            <span>Remember Me</span>
+          </button>
+          <button type="button" class="kd-login-link" id="forgotPassword">Lupa kata sandi?</button>
+        </div>
+
+        <button type="submit" class="kd-login-cta" id="submitBtn">Continue</button>
+
+        <div class="kd-login-divider">
+          <span class="kd-login-divider-line"><img src="assets/login/garis-pemisah.svg" width="240" height="1" alt=""></span>
+          <span class="kd-login-divider-text">ATAU MASUK DENGAN</span>
+          <span class="kd-login-divider-line"><img src="assets/login/garis-pemisah.svg" width="240" height="1" alt=""></span>
+        </div>
+
+        <button type="button" class="kd-login-oauth" id="googleBtn">
+          <span class="kd-login-icon"><img src="assets/login/circle-x.svg" width="18" height="18" alt=""></span>
+          <span>Google</span>
+        </button>
+
+        <p class="kd-login-switch">
+          <span class="kd-login-switch-prompt" id="authPrompt">Belum punya akun?</span>
+          <button type="button" class="kd-login-switch-btn" id="authSwitch">Daftar Sekarang</button>
+        </p>
+        <p class="kd-login-message" id="authMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Figma: "emergency-support-card" -->
+      <button type="button" class="kd-login-support" id="supportBtn">
+        <img src="assets/login/status-pulse.svg" width="40" height="44" alt="">
+        <span class="kd-login-support-copy">
+          <span class="kd-login-support-title">Butuh Bantuan Mendesak?</span>
+          <span class="kd-login-support-desc">Teknisi kami sedang online. Hubungi Layanan Darurat 24/7.</span>
+        </span>
+        <span class="kd-login-chevron"><img src="assets/login/chevron-right-14.svg" width="14" height="14" alt=""></span>
+      </button>
+
+      <!-- Figma: "trust-footer" -->
+      <div class="kd-login-trust" aria-hidden="true"><img src="assets/login/shield-check-14.svg" width="14" height="14" alt=""></div>
+    </main>
+
+    <div class="kd-login-toast" id="authToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/kd-frame.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

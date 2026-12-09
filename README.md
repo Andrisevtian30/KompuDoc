@@ -40,26 +40,30 @@ Jalankan tes backend dari folder `backend` dengan `npm test`.
 ## Struktur Proyek
 ```text
 KompuDoc/
-├── index.html
+├── index.html             # Login (dari Figma)
 ├── home.html
 ├── konsultasi.html          # Menu utama konsultasi (dari Figma)
 ├── pilih-perangkat.html     # Pilih perangkat konsultasi (dari Figma)
-├── pilih-model.html         # Pilih perangkat terdaftar
-├── mencari-teknisi.html
-├── chat-teknisi.html        # Pratinjau lokal, belum terhubung ke layanan chat
-├── akun.html                # Profil, perangkat saya, daftarkan perangkat
+├── pilih-model.html         # Pilih hape/laptop/komputer (dari Figma)
+├── mencari-teknisi.html     # (dari Figma)
+├── chat-teknisi.html        # (dari Figma) pratinjau lokal, belum terhubung ke layanan chat
+├── akun.html                # (dari Figma) Profil, Perangkat saya, Daftarkan perangkat
 ├── riwayat.html
 ├── bantuan.html
-├── assets/
-|    ├── menu-konsultasi/    # ikon SVG hasil ekspor Figma
-|    └── pilih-perangkat/
+├── assets/                # semua ikon & aset SVG hasil ekspor Figma
+|    ├── menu-konsultasi/
+|    ├── pilih-perangkat/
+|    ├── alur/               # Langkah 3, Mencari teknisi, Chat
+|    ├── akun/               # Profil, Perangkat saya, Daftarkan perangkat
+|    └── login/
 ├── backend/
 |    ├── src/
 |    └── test/
 ├── css/
 |    ├── style.css
 |    ├── konsultasi.css
-|    ├── kd-pages.css
+|    ├── kd-figma.css         # halaman lanjutan dari Figma (login, langkah 3, chat, akun)
+|    ├── kd-pages.css         # riwayat & bantuan
 |    └── auth.css
 └── js/
      ├── login.js
