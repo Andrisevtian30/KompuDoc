@@ -31,16 +31,17 @@ function bearerToken(req) {
   return match ? match[1] : null;
 }
 
-// Mengembalikan { email, username, role, token } dari header Authorization, atau melempar 401.
-function authenticate(req) {
-  const token = bearerToken(req);
-  const user = token && db.prepare(
+// Mengembalikan { email, username, role, token } untuk token yang valid, atau melempar 401.
+function authenticateToken(token) {
+  const user = typeof token === "string" && /^[0-9a-f]{64}$/.test(token) && db.prepare(
     `SELECT u.email, u.username, u.role FROM sessions s JOIN users u ON u.email = s.email
      WHERE s.token_hash = ? AND s.expires_at > ?`
   ).get(sha256(token), new Date().toISOString());
   if (!user) throw new HttpError(401, "Sesi tidak valid atau sudah berakhir. Silakan masuk kembali.");
   return { ...user, token };
 }
+
+const authenticate = (req) => authenticateToken(bearerToken(req));
 
 // Pemeriksaan role (RBAC); roles kosong = semua pengguna yang sudah login.
 function requireRole(user, roles) {
@@ -49,4 +50,4 @@ function requireRole(user, roles) {
   }
 }
 
-module.exports = { HttpError, authenticate, requireRole, createSession, revokeToken };
+module.exports = { HttpError, authenticate, authenticateToken, requireRole, createSession, revokeToken };

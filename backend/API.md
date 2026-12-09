@@ -49,33 +49,39 @@ Format: JSON UTF-8. Status: ✅ sudah ada · 🔜 direncanakan (kontrak ini jadi
 | GET | `/api/riwayat` ✅ | login | `?type=konsultasi\|troubleshooting` |
 | GET | `/api/troubleshooting` ✅ | login | `?q=&device=` |
 
-## Tiket konsultasi & live chat 🔜 (tugas #8)
+## Tiket konsultasi & live chat ✅ (tugas #8)
 
-Tiket = baris `konsultasi` yang diperluas dengan `teknisi_email` dan status `open → assigned → closed`.
-
-| Method | Path | Akses | Keterangan |
-|---|---|---|---|
-| GET | `/api/tiket` 🔜 | login | User: tiket sendiri. Teknisi/admin: antrean (`?status=`) |
-| POST | `/api/tiket/:id/ambil` 🔜 | teknisi | Ambil tiket `open` |
-| POST | `/api/tiket/:id/tutup` 🔜 | teknisi, pemilik | Tutup tiket |
-| GET | `/api/tiket/:id/pesan` 🔜 | peserta tiket | Riwayat chat `?after=<id>` |
-| POST | `/api/tiket/:id/pesan` 🔜 | peserta tiket | `{teks}` (fallback bila WebSocket tidak tersedia) |
-
-**WebSocket** `GET /ws?token=<token>&tiket=<id>` 🔜 (hanya peserta tiket):
-- Server → klien: `{"type":"message","id","from","role","teks","createdAt"}`, `{"type":"status","status"}`.
-- Klien → server: `{"type":"message","teks"}` (maks 2000 karakter).
-
-## Eskalasi servis & suku cadang 🔜 (tugas #8)
+Tiket = baris `konsultasi` (dibuat lewat `POST /api/konsultasi`) dengan `teknisi_email`. Status: `open → assigned → closed`.
+Chat hanya bisa dikirim saat `assigned`, oleh pemilik dan teknisi yang mengambil tiket. Admin hanya membaca. Tiket orang lain menghasilkan 404.
 
 | Method | Path | Akses | Keterangan |
 |---|---|---|---|
-| POST | `/api/servis` 🔜 | login | `{tiketId, alamat, catatan?}` → pesanan servis terhubung ke tiket |
-| GET | `/api/servis` 🔜 | login / teknisi | Pesanan servis |
-| PATCH | `/api/servis/:id/status` 🔜 | teknisi, admin | `{status}` |
-| GET | `/api/sparepart` 🔜 | publik | Katalog `{id, nama, harga, stok}` |
-| POST/PUT/DELETE | `/api/sparepart[/:id]` 🔜 | admin | Kelola katalog |
-| POST | `/api/pesanan` 🔜 | login | `{items:[{sparepartId, jumlah}]}`; stok dikurangi atomik, 409 bila kurang |
-| GET | `/api/pesanan` 🔜 | login | Pesanan sendiri |
+| GET | `/api/tiket` ✅ | login | `?status=&limit=&offset=`. User: tiket sendiri. Teknisi: tiket `open` + yang ia ambil. Admin: semua |
+| POST | `/api/tiket/:id/ambil` ✅ | teknisi | Ambil tiket `open` secara atomik; 409 bila sudah diambil |
+| POST | `/api/tiket/:id/tutup` ✅ | pemilik, teknisi pengambil | Tutup tiket |
+| GET | `/api/tiket/:id/pesan` ✅ | peserta, admin | `?after=<id pesan>` → `{status, items}` |
+| POST | `/api/tiket/:id/pesan` ✅ | peserta | `{teks}` (1-2000 karakter) → 201; disiarkan ke WebSocket |
+
+Pesan: `{id, tiketId, from, role, teks, createdAt}`.
+
+**WebSocket** `ws://<host>/ws?tiket=<id>` ✅
+1. Setelah terhubung, kirim `{"type":"auth","token":"<token>"}` dalam 5 detik (token tidak ditaruh di URL agar tidak masuk log). Gagal auth atau bukan peserta → ditutup dengan kode 4401; JSON rusak → 4400.
+2. Server → klien: `{"type":"ready","status","messages":[...]}` (riwayat), `{"type":"message", ...pesan}`, `{"type":"status","status"}`, `{"type":"error","error"}`.
+3. Klien → server: `{"type":"message","teks":"..."}`. Maksimal 10 pesan per 10 detik per koneksi; payload maks 8 KB.
+4. Bila `CORS_ORIGIN` bukan `*`, header `Origin` harus sama dengan nilainya.
+
+## Eskalasi servis & suku cadang ✅ (tugas #8)
+
+| Method | Path | Akses | Keterangan |
+|---|---|---|---|
+| POST | `/api/servis` ✅ | login (pemilik tiket) | `{tiketId, alamat (10-300), catatan?}` → 201; 409 bila tiket sudah punya servis aktif |
+| GET | `/api/servis` ✅ | login | User: milik sendiri. Teknisi/admin: semua. `?status=` |
+| PATCH | `/api/servis/:id/status` ✅ | teknisi, admin; pemilik hanya `dibatalkan` | Alur: `diajukan → dijadwalkan → dikerjakan → selesai`; `dibatalkan` dari `diajukan`/`dijadwalkan` |
+| GET | `/api/sparepart` ✅ | publik | `?q=` → `{items:[{id,nama,deskripsi,harga,stok}]}` |
+| GET | `/api/sparepart/:id` ✅ | publik | Satu spare part |
+| POST/PUT/DELETE | `/api/sparepart[/:id]` ✅ | admin | `{nama, deskripsi?, harga, stok}` (bilangan bulat rupiah) |
+| POST | `/api/pesanan` ✅ | login | `{items:[{sparepartId, jumlah}]}`. Stok dikurangi atomik dalam satu transaksi; 409 bila ada item kurang (tidak ada pengurangan sebagian). Harga di-snapshot |
+| GET | `/api/pesanan` ✅ | login | User: milik sendiri. Admin: semua |
 
 ## Skema database
 
@@ -84,6 +90,6 @@ Migrasi ada di `src/migrations/` dan dijalankan otomatis saat start (dicatat di 
 - ✅ `users(email PK, username, password_*, role, created_at)`, `sessions(token_hash PK, email, expires_at, created_at)`
 - ✅ `kategori_kerusakan(id, slug, nama, deskripsi)`, `video_tutorial(id, kategori_id FK, judul, url, deskripsi, device, created_by, created_at)`
 - ✅ `konsultasi`, `troubleshooting_log`
-- 🔜 `konsultasi` + `teknisi_email`; `pesan_konsultasi`; `pesanan_servis`; `spare_parts`; `pesanan_part` + `pesanan_part_item`
+- ✅ `konsultasi` + `teknisi_email`, `pesan_konsultasi`, `pesanan_servis`, `spare_parts`, `pesanan_part`, `pesanan_part_item`
 
-Catatan untuk Andriy (database): skema final tabel 🔜 mengikuti ERD di timeline (#3); sesuaikan nama kolom di sini bila ERD berbeda.
+Catatan untuk Andriy (database): sesuaikan nama tabel/kolom dengan ERD di timeline (#3) bila berbeda; perubahan dilakukan lewat migrasi baru.

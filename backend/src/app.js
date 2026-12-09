@@ -7,6 +7,9 @@ const routes = [
   ...require("./routes/auth"),
   ...require("./routes/content"),
   ...require("./routes/konsultasi"),
+  ...require("./routes/tiket"),
+  ...require("./routes/servis"),
+  ...require("./routes/sparepart"),
   ...require("./routes/troubleshooting"),
   ...require("./routes/riwayat"),
 ].map((r) => {

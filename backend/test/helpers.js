@@ -3,6 +3,7 @@ process.env.DB_FILE = ":memory:";
 const test = require("node:test");
 const db = require("../src/db");
 const app = require("../src/app");
+const realtime = require("../src/realtime");
 
 let server, base;
 const tokens = new Map();
@@ -10,6 +11,7 @@ const tokens = new Map();
 function setup() {
   test.before(async () => {
     await new Promise((r) => { server = app.listen(0, r); });
+    realtime.attach(server);
     base = `http://localhost:${server.address().port}`;
   });
   test.after(() => server.close());
@@ -39,4 +41,6 @@ async function call(path, { email = "a@b.com", role, token, method = "GET", body
   });
 }
 
-module.exports = { setup, call, tokenFor, db };
+const wsUrl = (tiketId) => `ws://localhost:${server.address().port}/ws?tiket=${tiketId}`;
+
+module.exports = { setup, call, tokenFor, wsUrl, db };
