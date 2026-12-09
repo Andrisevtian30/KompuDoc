@@ -1,19 +1,31 @@
+// ====== Mencari teknisi ======
+// Mode demo: pencarian belum terhubung ke layanan teknisi. Setelah bilah
+// progres penuh, halaman lanjut ke ruang chat.
 (function () {
   if (!window.KD.requireUser()) return;
+
+  var LABEL = { hape: "Hape", laptop: "Laptop", komputer: "Komputer" };
   var current;
   try {
     current = window.KD.current();
   } catch (error) {
-    document.getElementById("searchDevice").textContent = error.message;
+    document.getElementById("searchName").textContent = error.message;
     return;
   }
   if (!current || !current.deviceId) {
     window.location.replace("pilih-perangkat.html");
     return;
   }
-  var detail = document.getElementById("searchDevice");
-  detail.append(
-    window.KD.element("span", "", "Perangkat konsultasi"),
-    window.KD.element("strong", "", current.deviceLabel)
-  );
+
+  document.getElementById("searchKind").textContent = LABEL[current.perangkat] || "Perangkat";
+  document.getElementById("searchName").textContent = current.deviceLabel;
+  document.getElementById("backLink").href = "pilih-model.html?perangkat=" +
+    encodeURIComponent(current.perangkat) + "&jenis=" + encodeURIComponent(current.jenis || "optimasi");
+
+  var value = document.getElementById("searchValue");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.setTimeout(function () { value.classList.add("is-filling"); }, 200);
+  window.setTimeout(function () {
+    window.location.href = "chat-teknisi.html";
+  }, reduced ? 1500 : 3000);
 })();

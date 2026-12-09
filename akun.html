@@ -3,37 +3,224 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akun - KompuDoc</title>
+  <title>Profil - KompuDoc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
-  <link rel="stylesheet" href="css/kd-pages.css">
+  <link rel="stylesheet" href="css/kd-figma.css">
 </head>
-<body class="kd-body kd-app-body">
-  <main class="kd-app-shell">
-    <header class="kd-app-header">
-      <a class="kd-brand" href="konsultasi.html" aria-label="KompuDoc beranda">
-        <span class="kd-brand-mark" aria-hidden="true">K</span><strong>KompuDoc</strong>
+<body class="kd-body">
+
+  <!-- Figma: "Profil" / "Perangkat saya" / "Daftarkan perangkat" (1440 x 960).
+       Tampilan dipilih lewat ?view=profile | devices | add-device -->
+  <div class="kd-frame kd-frame--plain" data-figma="Profil / Perangkat saya / Daftarkan perangkat">
+
+    <!-- Figma: "Konten profil" -->
+    <div class="kd-akun-content">
+      <header class="kd-akun-header">
+        <a class="kd-brand" href="konsultasi.html" aria-label="KompuDoc beranda">
+          <span class="kd-tile-42"><img class="kd-icon" src="assets/akun/circle-user-round-22.svg" width="22" height="22" alt=""></span>
+          <span class="kd-brand-name">KompuDoc</span>
+        </a>
+        <div class="kd-status-pill" aria-hidden="true">
+          <span class="kd-status-time">9:41</span>
+          <img class="kd-icon" src="assets/akun/ios-signal.svg" width="17" height="17" alt="">
+          <img class="kd-icon" src="assets/akun/ios-wifi-signal.svg" width="17" height="17" alt="">
+          <img class="kd-icon" src="assets/akun/ios-battery-full.svg" width="23" height="17" alt="">
+        </div>
+      </header>
+
+      <!-- Figma: "Panel akun" -->
+      <div class="kd-akun-panel">
+        <nav class="kd-tabs" aria-label="Pengaturan akun">
+          <a class="kd-tab" id="tabProfile" href="akun.html?view=profile">
+            <img class="kd-icon" src="assets/akun/circle-user-round-17.svg" width="17" height="17" alt="">
+            <span>Profil</span>
+          </a>
+          <a class="kd-tab" id="tabDevices" href="akun.html?view=devices">
+            <img class="kd-icon" src="assets/akun/laptop-17.svg" width="17" height="17" alt="">
+            <span>Perangkat saya</span>
+          </a>
+        </nav>
+
+        <!-- ===== Figma: "Profil" ===== -->
+        <section class="kd-akun-panel" id="viewProfile" hidden>
+          <div class="kd-akun-title">
+            <h1 class="kd-title-32">Profil</h1>
+            <p class="kd-sub-15">Lihat informasi akun dan kelola perangkatmu.</p>
+          </div>
+
+          <div class="kd-profile-row">
+            <div class="kd-profile-main">
+              <div class="kd-identity">
+                <span class="kd-identity-avatar" id="profileInitials">AR</span>
+                <div class="kd-identity-copy">
+                  <p class="kd-identity-name" id="profileName">Ardi</p>
+                  <p class="kd-identity-role">Pengguna KompuDoc</p>
+                </div>
+              </div>
+
+              <div class="kd-card">
+                <h2 class="kd-h21">Informasi akun</h2>
+                <div class="kd-info">
+                  <span class="kd-tile-42"><img class="kd-icon" src="assets/akun/circle-user-round-22.svg" width="22" height="22" alt=""></span>
+                  <div class="kd-info-copy">
+                    <p class="kd-info-label">Nama profil</p>
+                    <p class="kd-info-value" id="profileUsername">Ardi</p>
+                  </div>
+                </div>
+                <div class="kd-info">
+                  <span class="kd-tile-42"><img class="kd-icon" src="assets/akun/circle-user-round-22.svg" width="22" height="22" alt=""></span>
+                  <div class="kd-info-copy">
+                    <p class="kd-info-label">Email akun</p>
+                    <p class="kd-info-value" id="profileEmail">ardi@example.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="kd-profile-side">
+              <div class="kd-card">
+                <span class="kd-tile-42"><img class="kd-icon" src="assets/akun/laptop-22.svg" width="22" height="22" alt=""></span>
+                <h2 class="kd-h21">Perangkat saya</h2>
+                <p class="kd-desc-14">Lihat perangkat terdaftar atau daftarkan perangkat baru.</p>
+                <a class="kd-btn kd-btn--yellow" href="akun.html?view=devices">
+                  <img class="kd-icon" src="assets/akun/chevron-right-16.svg" width="16" height="16" alt="">
+                  <span>Kelola perangkat</span>
+                </a>
+              </div>
+              <div class="kd-card">
+                <h2 class="kd-h20">Sesi akun</h2>
+                <p class="kd-desc-14">Keluar dari akun KompuDoc di perangkat ini.</p>
+                <button type="button" class="kd-btn kd-btn--line" id="logoutBtn">Keluar</button>
+                <p class="kd-form-error" id="profileError" role="alert"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Figma: "Perangkat saya" ===== -->
+        <section class="kd-akun-panel" id="viewDevices" hidden>
+          <!-- Figma: "Kembali ke pilihan perangkat" (muncul bila dibuka dari alur konsultasi) -->
+          <a class="kd-btn kd-btn--line kd-btn--back-flow" id="backToFlow" href="pilih-perangkat.html" hidden>Kembali ke pilihan perangkat</a>
+
+          <div class="kd-akun-titlerow">
+            <div class="kd-akun-title">
+              <h1 class="kd-title-32">Perangkat saya</h1>
+              <p class="kd-sub-15">Semua perangkat yang kamu daftarkan untuk konsultasi.</p>
+            </div>
+            <a class="kd-btn kd-btn--yellow" id="addDeviceLink" href="akun.html?view=add-device">
+              <img class="kd-icon" src="assets/akun/tambah-16.svg" width="16" height="16" alt="">
+              <span>Daftarkan perangkat</span>
+            </a>
+          </div>
+
+          <!-- Figma: "Konfirmasi pendaftaran" (muncul setelah perangkat disimpan) -->
+          <p class="kd-confirm" id="savedNote" role="status" hidden>
+            <img class="kd-icon" src="assets/akun/circle-check-18.svg" width="18" height="18" alt="">
+            <span>Perangkat berhasil didaftarkan.</span>
+          </p>
+
+          <div class="kd-dev-groups">
+            <div class="kd-card" data-kind="hape">
+              <h2 class="kd-h22">Hape</h2>
+            </div>
+            <div class="kd-card" data-kind="laptop">
+              <h2 class="kd-h22">Laptop</h2>
+            </div>
+            <div class="kd-card" data-kind="komputer">
+              <h2 class="kd-h22">Komputer</h2>
+            </div>
+          </div>
+          <p class="kd-form-error" id="devicesError" role="alert"></p>
+        </section>
+
+        <!-- ===== Figma: "Daftarkan perangkat" ===== -->
+        <section class="kd-akun-panel" id="viewAdd" hidden>
+          <a class="kd-btn kd-btn--line" id="backToDevices" href="akun.html?view=devices">
+            <img class="kd-icon" src="assets/akun/arrow-left-16.svg" width="16" height="16" alt="">
+            <span>Kembali ke Perangkat saya</span>
+          </a>
+
+          <div class="kd-akun-title">
+            <h1 class="kd-title-32">Daftarkan perangkat</h1>
+            <p class="kd-sub-15">Simpan detail perangkat agar mudah dipilih saat konsultasi.</p>
+          </div>
+
+          <div class="kd-form-row">
+            <form class="kd-card kd-form-card" id="deviceForm" novalidate>
+              <h2 class="kd-h22">Detail perangkat</h2>
+              <div class="kd-fields">
+                <div class="kd-field">
+                  <p class="kd-field-label" id="kindLabel">Jenis perangkat</p>
+                  <div class="kd-kind-chips" role="group" aria-labelledby="kindLabel">
+                    <button type="button" class="kd-kind-chip" data-kind="hape" aria-pressed="false">Hape</button>
+                    <button type="button" class="kd-kind-chip" data-kind="laptop" aria-pressed="true">Laptop</button>
+                    <button type="button" class="kd-kind-chip" data-kind="komputer" aria-pressed="false">Komputer</button>
+                  </div>
+                  <p class="kd-input" id="kindValue" aria-live="polite">Jenis perangkat · Laptop</p>
+                </div>
+
+                <div class="kd-field-pair">
+                  <div class="kd-field">
+                    <label class="kd-field-label" for="deviceBrand">Merek</label>
+                    <input class="kd-input" id="deviceBrand" maxlength="60" required value="Lenovo" autocomplete="off">
+                  </div>
+                  <div class="kd-field">
+                    <label class="kd-field-label" for="deviceModel">Model</label>
+                    <input class="kd-input" id="deviceModel" maxlength="80" required value="ThinkPad E14" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="kd-field">
+                  <label class="kd-field-label" for="deviceNickname">Nama panggilan (opsional)</label>
+                  <input class="kd-input" id="deviceNickname" maxlength="60" placeholder="Misal: Laptop kerja" autocomplete="off">
+                </div>
+              </div>
+              <p class="kd-form-error" id="formError" role="alert"></p>
+              <div class="kd-form-actions">
+                <a class="kd-btn kd-btn--line" id="cancelAdd" href="akun.html?view=devices">Batal</a>
+                <button type="submit" class="kd-btn-cta">Simpan perangkat</button>
+              </div>
+            </form>
+
+            <aside class="kd-guide">
+              <div class="kd-card">
+                <span class="kd-tile-42"><img class="kd-icon" src="assets/akun/wrench-22.svg" width="22" height="22" alt=""></span>
+                <h2 class="kd-h20">Daftarkan perangkatmu</h2>
+                <p class="kd-desc-14">Hape, laptop, dan komputer bisa kamu simpan di satu tempat.</p>
+                <p class="kd-desc-13">Coba pilih jenis perangkat, lalu simpan contoh yang ditampilkan.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Figma: "Bottom navigation" -->
+    <nav class="kd-akun-nav" aria-label="Navigasi utama">
+      <a class="kd-anav-item" href="konsultasi.html">
+        <span class="kd-anav-icon"><img class="kd-icon" src="assets/akun/house.svg" width="19" height="19" alt=""></span>
+        <span class="kd-anav-label kd-anav-label--grey">Beranda</span>
       </a>
-    </header>
-
-    <nav class="kd-account-tabs" aria-label="Pengaturan akun">
-      <a href="akun.html?view=profile" data-account-tab="profile">Profil</a>
-      <a href="akun.html?view=devices" data-account-tab="devices">Perangkat saya</a>
-      <a href="akun.html?view=add-device" data-account-tab="add-device">Daftarkan perangkat</a>
+      <a class="kd-anav-item" href="riwayat.html">
+        <span class="kd-anav-icon kd-anav-icon--line"><img class="kd-icon" src="assets/akun/clock-3.svg" width="19" height="19" alt=""></span>
+        <span class="kd-anav-label">Riwayat</span>
+      </a>
+      <a class="kd-anav-item" href="bantuan.html">
+        <span class="kd-anav-icon kd-anav-icon--line"><img class="kd-icon" src="assets/akun/message-circle-question.svg" width="19" height="19" alt=""></span>
+        <span class="kd-anav-label">Bantuan</span>
+      </a>
+      <a class="kd-anav-item" href="akun.html?view=profile" aria-current="page">
+        <span class="kd-anav-icon kd-anav-icon--line kd-anav-icon--active"><img class="kd-icon" src="assets/akun/circle-user-round-19.svg" width="19" height="19" alt=""></span>
+        <span class="kd-anav-label kd-anav-label--active">Profil</span>
+      </a>
     </nav>
+  </div>
 
-    <section class="kd-account-content" id="accountContent" aria-live="polite"></section>
-
-    <nav class="kd-app-nav" aria-label="Navigasi utama">
-      <a href="konsultasi.html"><img src="assets/menu-konsultasi/house.svg" alt=""><span>Beranda</span></a>
-      <a href="riwayat.html"><img src="assets/menu-konsultasi/clock-3.svg" alt=""><span>Riwayat</span></a>
-      <a href="bantuan.html"><img src="assets/menu-konsultasi/message-circle-question.svg" alt=""><span>Bantuan</span></a>
-      <a href="akun.html?view=profile" aria-current="page"><img src="assets/menu-konsultasi/circle-user-round.svg" alt=""><span>Profil</span></a>
-    </nav>
-  </main>
   <script src="js/kd-state.js"></script>
+  <script src="js/kd-frame.js"></script>
   <script src="js/akun.js"></script>
 </body>
 </html>

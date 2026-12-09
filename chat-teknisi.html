@@ -6,42 +6,102 @@
   <title>Chat teknisi - KompuDoc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
-  <link rel="stylesheet" href="css/kd-pages.css">
+  <link rel="stylesheet" href="css/kd-figma.css">
 </head>
-<body class="kd-body kd-app-body">
-  <main class="kd-chat-shell">
-    <a class="kd-back" href="mencari-teknisi.html"><img class="kd-icon" src="assets/pilih-perangkat/arrow-left.svg" alt=""><span>Kembali</span></a>
-    <div class="kd-chat-layout">
-      <section class="kd-chat-panel">
-        <header class="kd-chat-header">
-          <span class="kd-chat-avatar">M</span>
-          <span><strong>Mas Duta</strong><small>Teknisi KompuDoc · Demo</small></span>
-          <span class="kd-online-pill">Tersedia</span>
-        </header>
-        <p class="kd-demo-note">Mode demo. Pesan tersimpan di browser ini dan belum dikirim ke teknisi.</p>
-        <div class="kd-chat-messages" id="chatMessages" aria-live="polite"></div>
-        <form class="kd-chat-form" id="chatForm">
-          <label class="sr-only" for="chatInput">Tulis pesan</label>
-          <input id="chatInput" maxlength="1000" placeholder="Tulis pesanmu..." autocomplete="off" required>
-          <button type="submit" class="kd-primary-button">Kirim</button>
-        </form>
-      </section>
-      <aside class="kd-chat-aside">
-        <div class="kd-chat-device-card">
-          <span class="kd-chat-device-icon"><img src="assets/menu-konsultasi/laptop.svg" alt=""></span>
-          <small>Perangkat konsultasi</small>
-          <strong id="chatDeviceName">Belum dipilih</strong>
-        </div>
-        <div class="kd-aside-tip">
-          <strong>Mulai dari gejalanya</strong>
-          <p>Sebutkan kapan masalah muncul dan apa yang sudah kamu coba.</p>
-        </div>
-      </aside>
+<body class="kd-body">
+
+  <!-- Figma: "Chat dengan Teknisi Mas Duta" (1440 x 960) -->
+  <div class="kd-frame kd-frame--plain" data-figma="Chat dengan Teknisi Mas Duta">
+
+    <div class="kd-glow kd-glow--atas"><img src="assets/alur/cahaya-kuning-atas.svg" width="960" height="960" alt=""></div>
+    <div class="kd-glow kd-glow--bawah"><img src="assets/alur/cahaya-kuning-bawah.svg" width="800" height="800" alt=""></div>
+
+    <div class="kd-statusbar" aria-hidden="true">
+      <span class="kd-status-time">9:41</span>
+      <div class="kd-statusbar-icons">
+        <img class="kd-icon" src="assets/alur/ios-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/alur/ios-wifi-signal.svg" width="17" height="17" alt="">
+        <img class="kd-icon" src="assets/alur/ios-battery-full.svg" width="23" height="17" alt="">
+      </div>
     </div>
-  </main>
+
+    <div class="kd-flow-content">
+      <div class="kd-topbar">
+        <a class="kd-back" href="konsultasi.html">
+          <img class="kd-icon" src="assets/alur/arrow-left.svg" width="17" height="17" alt="">
+          <span>Kembali</span>
+        </a>
+      </div>
+
+      <main class="kd-flow-main">
+        <!-- Figma: "Ruang konsultasi" -->
+        <div class="kd-chat">
+          <div class="kd-chat-heading">
+            <span class="kd-pill">
+              <img class="kd-icon" src="assets/alur/circle-check-15.svg" width="15" height="15" alt="">
+              <span class="kd-pill-label">Teknisi ditemukan</span>
+            </span>
+            <h1 class="kd-title-34">Chat dengan Teknisi Mas Duta</h1>
+            <p class="kd-sub-15">Ceritakan kendala perangkatmu untuk memulai konsultasi.</p>
+          </div>
+
+          <div class="kd-chat-row">
+            <!-- Figma: "Percakapan" -->
+            <section class="kd-chat-box" aria-label="Percakapan dengan Mas Duta">
+              <div class="kd-chat-id">
+                <span class="kd-tile-46"><img class="kd-icon" src="assets/alur/headset-23.svg" width="23" height="23" alt=""></span>
+                <div class="kd-chat-name">
+                  <p class="kd-chat-name-title">Mas Duta</p>
+                  <p class="kd-chat-name-role">Teknisi KompuDoc</p>
+                </div>
+                <span class="kd-pill"><span class="kd-pill-label">Tersedia</span></span>
+              </div>
+              <div class="kd-chat-divider"></div>
+
+              <div class="kd-chat-log" id="chatLog" aria-live="polite">
+                <p class="kd-chat-day">Hari ini</p>
+                <div class="kd-chat-msg">
+                  <span class="kd-tile-34"><img class="kd-icon" src="assets/alur/headset-17.svg" width="17" height="17" alt=""></span>
+                  <div class="kd-chat-bubble">
+                    <p class="kd-chat-bubble-name">Mas Duta</p>
+                    <p class="kd-chat-bubble-text">Halo! Saya Duta dari KompuDoc. Kendala apa yang kamu alami dengan perangkatmu?</p>
+                  </div>
+                </div>
+                <!-- Pesan pengguna ditambahkan oleh js/chat-teknisi.js -->
+              </div>
+
+              <form class="kd-chat-compose" id="chatForm">
+                <label class="kd-sr-only" for="chatInput">Tulis pesan</label>
+                <input class="kd-chat-input" id="chatInput" maxlength="1000" placeholder="Tulis pesanmu…" autocomplete="off" required>
+                <button type="submit" class="kd-chat-send">
+                  <span>Kirim</span>
+                  <img class="kd-icon" src="assets/alur/arrow-right.svg" width="17" height="17" alt="">
+                </button>
+              </form>
+            </section>
+
+            <!-- Figma: "Ringkasan konsultasi" -->
+            <aside class="kd-chat-aside">
+              <div class="kd-chat-device">
+                <span class="kd-chat-device-icon"><img class="kd-icon" src="assets/alur/messages-square-21.svg" width="21" height="21" alt=""></span>
+                <p class="kd-chat-device-label">Perangkat konsultasi</p>
+                <p class="kd-chat-device-name" id="chatDeviceName">Lenovo Legion</p>
+              </div>
+              <div class="kd-chat-tips">
+                <p class="kd-h18">Mulai dari gejalanya</p>
+                <p class="kd-desc-14">Sebutkan kapan masalah muncul dan apa yang sudah kamu coba.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
   <script src="js/kd-state.js"></script>
+  <script src="js/kd-frame.js"></script>
   <script src="js/chat-teknisi.js"></script>
 </body>
 </html>
