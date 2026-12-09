@@ -7,8 +7,7 @@ class HttpError extends Error {
   }
 }
 
-// Frontend belum punya login sungguhan (hanya sessionStorage), jadi pengguna
-// diidentifikasi lewat header X-User-Email. Ganti dengan token/sesi saat login backend ada.
+// API routes still identify users through X-User-Email; use a verified server session or token before production.
 // Simple no spam gitu.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

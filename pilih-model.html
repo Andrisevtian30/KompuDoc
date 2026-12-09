@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih perangkat terdaftar - KompuDoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/konsultasi.css">
+  <link rel="stylesheet" href="css/kd-pages.css">
+</head>
+<body class="kd-body kd-app-body">
+  <main class="kd-flow-shell">
+    <header class="kd-flow-topbar">
+      <a class="kd-back" href="pilih-perangkat.html"><img class="kd-icon" src="assets/pilih-perangkat/arrow-left.svg" alt=""><span>Kembali</span></a>
+      <div class="kd-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-label="Langkah 3 dari 3">
+        <span class="kd-progress-label">Langkah 3 dari 3</span>
+        <span class="kd-progress-track"><span class="kd-progress-value kd-progress-value--complete"></span></span>
+      </div>
+    </header>
+    <section class="kd-flow-intro">
+      <span class="kd-chip"><span class="kd-chip-label" id="deviceTypeLabel">Perangkat</span></span>
+      <h1 class="kd-question-title" id="deviceQuestion">Pilih perangkat yang ingin dikonsultasikan</h1>
+      <p class="kd-question-desc">Pilih perangkat terdaftar atau tambahkan perangkat baru.</p>
+    </section>
+    <section class="kd-model-list" id="deviceList" aria-live="polite"></section>
+    <div class="kd-flow-footer">
+      <button class="kd-cta" id="startSearch" type="button" disabled>
+        <span>Lanjutkan</span><span class="kd-cta-icon"><img class="kd-icon" src="assets/pilih-perangkat/arrow-right.svg" alt=""></span>
+      </button>
+      <a class="kd-inline-link" id="addDeviceLink" href="akun.html?view=add-device">+ Daftarkan perangkat baru</a>
+    </div>
+  </main>
+  <script src="js/kd-state.js"></script>
+  <script src="js/pilih-model.js"></script>
+</body>
+</html>

@@ -7,6 +7,13 @@ if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
 
 const db = new DatabaseSync(file);
 db.exec(`
+  CREATE TABLE IF NOT EXISTS users (
+    email        TEXT PRIMARY KEY,
+    username     TEXT NOT NULL COLLATE NOCASE UNIQUE,
+    password_salt TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+  );
   CREATE TABLE IF NOT EXISTS konsultasi (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_email TEXT NOT NULL,

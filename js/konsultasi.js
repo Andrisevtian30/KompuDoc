@@ -1,41 +1,46 @@
-// ====== Menu utama konsultasi ======
 (function () {
-  // Nama pengguna dari sesi login (lihat js/login.js).
-  // Kalau belum login, teks contoh dari desain ("Ardi", "AR") tetap ditampilkan.
-  var data = null;
-  try {
-    data = sessionStorage.getItem("kompudocUser");
-  } catch (err) {
-    data = null; // storage diblokir browser
+  var user = window.KD.requireUser();
+  if (!user) return;
+
+  function initials(name) {
+    var parts = name.trim().split(/\s+/).filter(Boolean);
+    return (parts.length > 1 ? parts[0][0] + parts[1][0] : name.slice(0, 2)).toUpperCase();
   }
 
-  if (data) {
-    try {
-      var user = JSON.parse(data);
-      var nama = String(user.username || "").trim();
-      if (nama) {
-        document.getElementById("welcomeName").textContent = nama;
-        document.getElementById("avatarInitials").textContent = inisial(nama);
-      }
-    } catch (err) {
-      // data sesi rusak: biarkan teks desain
-    }
-  }
+  document.getElementById("welcomeName").textContent = user.username;
+  document.getElementById("avatarInitials").textContent = initials(user.username);
 
-  function inisial(nama) {
-    var kata = nama.split(/\s+/).filter(Boolean);
-    var hasil = kata.length > 1 ? kata[0][0] + kata[1][0] : nama.slice(0, 2);
-    return hasil.toUpperCase();
-  }
-
-  // Simpan jenis konsultasi yang dipilih untuk halaman "Pilih perangkat".
-  document.querySelectorAll(".kd-type-card").forEach(function (kartu) {
-    kartu.addEventListener("click", function () {
+  document.querySelectorAll(".kd-type-card").forEach(function (card) {
+    card.addEventListener("click", function () {
       try {
-        sessionStorage.setItem("kompudocJenis", kartu.dataset.jenis);
-      } catch (err) {
-        // tetap lanjut lewat parameter URL ?jenis=
+        sessionStorage.setItem("kompudocJenis", card.dataset.jenis);
+      } catch (error) {
+        // The jenis query parameter still carries the selection.
       }
     });
+  });
+
+  document.getElementById("notifBtn").addEventListener("click", function () {
+    window.alert("Belum ada notifikasi baru.");
+  });
+
+  window.KD.api("/riwayat?type=konsultasi&limit=1").then(function (response) {
+    var latest = response.items[0];
+    if (!latest) {
+      document.getElementById("recentName").textContent = "Belum ada konsultasi";
+      document.getElementById("recentMeta").textContent = "Konsultasi yang kamu mulai akan muncul di sini.";
+      return;
+    }
+
+    var answers = latest.answers || {};
+    var title = answers.gejala || answers.masalah || latest.deviceLabel;
+    var created = new Date(latest.createdAt);
+    document.getElementById("recentName").textContent = title;
+    document.getElementById("recentMeta").textContent =
+      (latest.status === "open" ? "Menunggu teknisi" : latest.status) + " · " +
+      created.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+  }).catch(function (error) {
+    document.getElementById("recentName").textContent = "Riwayat belum dapat dimuat";
+    document.getElementById("recentMeta").textContent = error.message;
   });
 })();

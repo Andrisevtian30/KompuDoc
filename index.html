@@ -4,22 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - KompuDoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-<body>
+<body class="auth-page">
 
   <div class="blotch blotch-1"></div>
   <div class="blotch blotch-2"></div>
   <!-- <div class="blotch blotch-mid"></div> -->
 
-  <main class="card">
+  <main class="card auth-card">
     <div class="brand">
+      <span class="brand-mark" aria-hidden="true">K</span>
       <h1>Kompu<span>Doc</span></h1>
-      <p>Konsultasi dan troubleshooting komputer online</p>
+      <p>Teman andal untuk perangkatmu</p>
     </div>
 
     <form id="loginForm" novalidate>
-      <div class="field">
+      <div class="field" id="emailField" hidden>
         <label for="email">Email</label>
         <input id="email" type="email" placeholder="nama@email.com" autocomplete="email">
         <small class="err" id="emailErr"></small>
@@ -27,23 +32,27 @@
 
       <div class="field">
         <label for="username">Username</label>
-        <input id="username" type="text" placeholder="username" autocomplete="username">
+        <input id="username" type="text" placeholder="Masukkan username" autocomplete="username">
         <small class="err" id="usernameErr"></small>
       </div>
 
       <div class="field">
         <label for="password">Password</label>
         <div class="pw-wrap">
-          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+          <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password">
           <button type="button" class="pw-toggle" id="pwToggle">Lihat</button>
         </div>
         <small class="err" id="passwordErr"></small>
       </div>
 
-      <button type="submit" class="btn">Login</button>
+      <button type="button" class="forgot-password" id="forgotPassword">Lupa kata sandi?</button>
+      <button type="submit" class="btn auth-submit">Masuk</button>
+      <p class="auth-switch-copy"><span id="authPrompt">Belum punya akun?</span> <button type="button" class="auth-switch" id="authSwitch">Daftar sekarang</button></p>
+      <small class="auth-message" id="authMessage" role="status" aria-live="polite"></small>
     </form>
   </main>
 
+  <div class="auth-toast" id="authToast" role="status" aria-live="polite"></div>
   <script src="js/login.js"></script>
 </body>
 </html>

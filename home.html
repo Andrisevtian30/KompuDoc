@@ -6,24 +6,103 @@
   <title>Beranda - KompuDoc</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home-page">
+  <h1 class="page-title">Menu utama konsultasi</h1>
+  <main class="home-shell">
+    <nav class="home-nav" aria-label="Navigasi utama">
+      <button type="button" class="nav-link active" data-view="dashboard">
+        <img src="assets/menu-konsultasi/house.svg" alt=""><span>Beranda</span>
+      </button>
+      <button type="button" class="nav-link" data-view="riwayat">
+        <img src="assets/menu-konsultasi/clock-3.svg" alt=""><span>Riwayat</span>
+      </button>
+      <button type="button" class="nav-link" data-view="bantuan">
+        <img src="assets/menu-konsultasi/message-circle-question.svg" alt=""><span>Bantuan</span>
+      </button>
+      <button type="button" class="nav-link" data-view="profil">
+        <img src="assets/menu-konsultasi/circle-user-round.svg" alt=""><span>Profil</span>
+      </button>
+    </nav>
 
-  <main class="card home">
-    <header>
-      <div>
-        <h2>Halo, <span id="helloName">user</span></h2>
-        <p class="sub" id="helloEmail"></p>
-      </div>
-      <button type="button" class="btn ghost" id="logoutBtn">Logout</button>
-    </header>
+    <div class="home-content">
+      <section id="dashboard" class="dashboard">
+        <header class="welcome-row">
+          <div class="welcome-profile">
+            <span class="avatar" id="helloAvatar" aria-hidden="true">U</span>
+            <div>
+              <p class="welcome-eyebrow">Selamat datang,</p>
+              <h2><span id="helloName">user</span> <span class="wave">👋</span></h2>
+            </div>
+          </div>
+          <div class="welcome-tools">
+            <p class="sub" id="helloEmail"></p>
+            <button type="button" class="btn ghost logout-button" id="logoutBtn">Logout</button>
+          </div>
+        </header>
 
-    <div class="menu">
-      <button type="button" data-tab="konsultasi"><strong>Konsultasi</strong><span>Chat dengan teknisi</span></button>
-      <button type="button" data-tab="troubleshooting"><strong>Troubleshooting</strong><span>Panduan cek masalah</span></button>
-      <button type="button" data-tab="riwayat"><strong>Riwayat</strong><span>Tiket sebelumnya</span></button>
+        <div class="dashboard-grid">
+          <div class="dashboard-primary">
+            <section class="hero-banner">
+              <div class="hero-copy">
+                <h2>Ada kendala perangkat?</h2>
+                <p>Ceritakan masalahmu, konsultan kami siap membantu.</p>
+                <span class="hero-promise"><img src="assets/menu-konsultasi/circle-check.svg" alt=""> Respons cepat · langkah mudah</span>
+                <button type="button" class="hero-action" data-tab="konsultasi">Mulai konsultasi <span aria-hidden="true">↗</span></button>
+              </div>
+              <div class="hero-illustration" aria-hidden="true">
+                <img src="assets/menu-konsultasi/headset.svg" alt="">
+              </div>
+            </section>
+
+            <section class="services-section" aria-labelledby="servicesTitle">
+              <div class="section-heading">
+                <h3 id="servicesTitle">Pilih jenis konsultasi</h3>
+                <p>Temukan bantuan yang sesuai kebutuhanmu</p>
+              </div>
+              <div class="service-grid">
+                <button type="button" class="service-card" data-tab="troubleshooting" data-query="cara memperbaiki kerusakan komputer">
+                  <span class="service-icon"><img src="assets/menu-konsultasi/wrench.svg" alt=""></span>
+                  <strong>Kerusakan</strong>
+                  <span>Cari penyebab &amp; solusi</span>
+                </button>
+                <button type="button" class="service-card" data-tab="troubleshooting" data-query="cara meningkatkan performa komputer">
+                  <span class="service-icon"><img src="assets/menu-konsultasi/gauge.svg" alt=""></span>
+                  <strong>Optimasi performa</strong>
+                  <span>Biar makin cepat &amp; ringan</span>
+                </button>
+                <button type="button" class="service-card" data-tab="konsultasi">
+                  <span class="service-icon"><img src="assets/menu-konsultasi/cpu.svg" alt=""></span>
+                  <strong>Upgrade perangkat</strong>
+                  <span>Pilih komponen yang pas</span>
+                </button>
+                <button type="button" class="service-card" data-tab="troubleshooting" data-query="rekomendasi membeli laptop atau komputer">
+                  <span class="service-icon"><img src="assets/menu-konsultasi/shopping-bag.svg" alt=""></span>
+                  <strong>Rekomendasi beli</strong>
+                  <span>Sesuai kebutuhan &amp; bujet</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="dashboard-aside">
+            <div class="aside-heading">
+              <h3>Konsultasi terakhir</h3>
+              <button type="button" class="text-button" data-view="riwayat">Lihat semua</button>
+            </div>
+            <div class="recent-list" id="recentConsultations">
+              <p class="sub">Memuat konsultasi...</p>
+            </div>
+            <button type="button" class="help-card" data-tab="konsultasi">
+              <span class="help-icon"><img src="assets/menu-konsultasi/messages-square.svg" alt=""></span>
+              <strong>Bingung memilih? Tanya teknisi kami</strong>
+              <span class="help-arrow" aria-hidden="true">↗</span>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="panel" class="workspace-panel" hidden></section>
     </div>
-
-    <section id="panel" hidden></section>
   </main>
 
   <script src="js/home.js"></script>

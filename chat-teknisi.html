@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat teknisi - KompuDoc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/konsultasi.css">
+  <link rel="stylesheet" href="css/kd-pages.css">
+</head>
+<body class="kd-body kd-app-body">
+  <main class="kd-chat-shell">
+    <a class="kd-back" href="mencari-teknisi.html"><img class="kd-icon" src="assets/pilih-perangkat/arrow-left.svg" alt=""><span>Kembali</span></a>
+    <div class="kd-chat-layout">
+      <section class="kd-chat-panel">
+        <header class="kd-chat-header">
+          <span class="kd-chat-avatar">M</span>
+          <span><strong>Mas Duta</strong><small>Teknisi KompuDoc · Demo</small></span>
+          <span class="kd-online-pill">Tersedia</span>
+        </header>
+        <p class="kd-demo-note">Mode demo. Pesan tersimpan di browser ini dan belum dikirim ke teknisi.</p>
+        <div class="kd-chat-messages" id="chatMessages" aria-live="polite"></div>
+        <form class="kd-chat-form" id="chatForm">
+          <label class="sr-only" for="chatInput">Tulis pesan</label>
+          <input id="chatInput" maxlength="1000" placeholder="Tulis pesanmu..." autocomplete="off" required>
+          <button type="submit" class="kd-primary-button">Kirim</button>
+        </form>
+      </section>
+      <aside class="kd-chat-aside">
+        <div class="kd-chat-device-card">
+          <span class="kd-chat-device-icon"><img src="assets/menu-konsultasi/laptop.svg" alt=""></span>
+          <small>Perangkat konsultasi</small>
+          <strong id="chatDeviceName">Belum dipilih</strong>
+        </div>
+        <div class="kd-aside-tip">
+          <strong>Mulai dari gejalanya</strong>
+          <p>Sebutkan kapan masalah muncul dan apa yang sudah kamu coba.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="js/kd-state.js"></script>
+  <script src="js/chat-teknisi.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@ const { HttpError, userEmail } = require("./http");
 
 // Setiap route: { method, path, auth?, handler(ctx) } -> mengembalikan [status, body]
 const routes = [
+  ...require("./routes/auth"),
   ...require("./routes/konsultasi"),
   ...require("./routes/troubleshooting"),
   ...require("./routes/riwayat"),
