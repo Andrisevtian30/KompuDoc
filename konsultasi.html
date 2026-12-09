@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
+  <link rel="stylesheet" href="css/kd-pages.css">
 </head>
-<body class="kd-body">
+<body class="kd-body kd-home-page">
 
   <!-- Figma: "Menu utama konsultasi" (1440 x 960) -->
   <div class="kd-frame" data-figma="Menu utama konsultasi">
@@ -20,18 +21,15 @@
         <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/house.svg" width="19" height="19" alt=""></span>
         <span class="kd-nav-label">Beranda</span>
       </a>
-      <!-- TODO: hubungkan ke halaman Riwayat -->
-      <a class="kd-nav-item" href="#riwayat">
+      <a class="kd-nav-item" href="riwayat.html">
         <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/clock-3.svg" width="19" height="19" alt=""></span>
         <span class="kd-nav-label">Riwayat</span>
       </a>
-      <!-- TODO: hubungkan ke halaman Bantuan -->
-      <a class="kd-nav-item" href="#bantuan">
+      <a class="kd-nav-item" href="bantuan.html">
         <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/message-circle-question.svg" width="19" height="19" alt=""></span>
         <span class="kd-nav-label">Bantuan</span>
       </a>
-      <!-- TODO: hubungkan ke halaman Profil -->
-      <a class="kd-nav-item" href="#profil">
+      <a class="kd-nav-item" href="akun.html?view=profile">
         <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/circle-user-round.svg" width="19" height="19" alt=""></span>
         <span class="kd-nav-label">Profil</span>
       </a>
@@ -42,25 +40,18 @@
 
       <header class="kd-header">
         <div class="kd-welcome">
-          <div class="kd-avatar" id="avatarInitials" aria-hidden="true">AR</div>
+          <div class="kd-avatar" id="avatarInitials" aria-hidden="true">U</div>
           <div class="kd-welcome-copy">
             <p class="kd-welcome-greeting">Selamat datang,</p>
-            <p class="kd-welcome-name"><span id="welcomeName">Ardi</span> 👋</p>
+            <p class="kd-welcome-name"><span id="welcomeName">Pengguna</span> 👋</p>
           </div>
         </div>
 
         <div class="kd-header-actions">
-          <!-- TODO: buka panel notifikasi -->
-          <button type="button" class="kd-notif" aria-label="Notifikasi (ada yang belum dibaca)">
+          <button type="button" class="kd-notif" id="notifBtn" aria-label="Notifikasi">
             <img class="kd-icon" src="assets/menu-konsultasi/bell.svg" width="19" height="19" alt="">
             <span class="kd-notif-dot"></span>
           </button>
-          <div class="kd-status-pill" aria-hidden="true">
-            <span class="kd-status-time">9:41</span>
-            <img class="kd-icon" src="assets/menu-konsultasi/ios-signal.svg" width="17" height="17" alt="">
-            <img class="kd-icon" src="assets/menu-konsultasi/ios-wifi-signal.svg" width="17" height="17" alt="">
-            <img class="kd-icon" src="assets/menu-konsultasi/ios-battery-full.svg" width="23" height="17" alt="">
-          </div>
         </div>
       </header>
 
@@ -124,22 +115,19 @@
           <section class="kd-recent" aria-labelledby="judulTerakhir">
             <div class="kd-recent-heading">
               <h2 class="kd-recent-title" id="judulTerakhir">Konsultasi terakhir</h2>
-              <!-- TODO: arahkan ke halaman Riwayat -->
-              <a class="kd-recent-all" href="#riwayat">Lihat semua</a>
+              <a class="kd-recent-all" href="riwayat.html">Lihat semua</a>
             </div>
-            <!-- TODO: isi dari data riwayat (backend /api/riwayat) -->
-            <a class="kd-recent-card" href="#riwayat">
+            <a class="kd-recent-card" href="riwayat.html" id="recentCard">
               <span class="kd-recent-icon"><img class="kd-icon" src="assets/menu-konsultasi/laptop.svg" width="21" height="21" alt=""></span>
               <span class="kd-recent-details">
-                <span class="kd-recent-name">Laptop lambat saat startup</span>
-                <span class="kd-recent-meta">Selesai • 28 Sep 2026</span>
+                <span class="kd-recent-name" id="recentName">Memuat konsultasi terakhir...</span>
+                <span class="kd-recent-meta" id="recentMeta"></span>
               </span>
               <img class="kd-icon" src="assets/menu-konsultasi/chevron-right.svg" width="18" height="18" alt="">
             </a>
           </section>
 
-          <!-- TODO: hubungkan ke chat teknisi -->
-          <a class="kd-help" href="#bantuan">
+          <a class="kd-help" href="pilih-perangkat.html?jenis=kerusakan">
             <span class="kd-help-icon"><img class="kd-icon" src="assets/menu-konsultasi/messages-square.svg" width="17" height="17" alt=""></span>
             <span class="kd-help-text">Bingung memilih? Tanya teknisi kami</span>
             <img class="kd-icon" src="assets/menu-konsultasi/arrow-up-right.svg" width="17" height="17" alt="">
@@ -149,6 +137,7 @@
     </div>
   </div>
 
+  <script src="js/kd-state.js"></script>
   <script src="js/kd-frame.js"></script>
   <script src="js/konsultasi.js"></script>
 </body>

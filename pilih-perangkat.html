@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
+  <link rel="stylesheet" href="css/kd-pages.css">
 </head>
-<body class="kd-body">
+<body class="kd-body kd-device-page">
 
   <!-- Figma: "Pilih perangkat konsultasi" (1440 x 960) -->
   <div class="kd-frame" data-figma="Pilih perangkat konsultasi">
@@ -17,16 +18,6 @@
     <!-- Figma: "bg-blob-blue" & "bg-blob-indigo" -->
     <img class="kd-blob kd-blob--top" src="assets/pilih-perangkat/bg-blob-blue.svg" width="580" height="580" alt="">
     <img class="kd-blob kd-blob--bottom" src="assets/pilih-perangkat/bg-blob-indigo.svg" width="500" height="500" alt="">
-
-    <!-- Figma: "Status bar" -->
-    <div class="kd-statusbar" aria-hidden="true">
-      <span class="kd-status-time">9:41</span>
-      <div class="kd-statusbar-icons">
-        <img class="kd-icon" src="assets/pilih-perangkat/ios-signal.svg" width="17" height="17" alt="">
-        <img class="kd-icon" src="assets/pilih-perangkat/ios-wifi-signal.svg" width="17" height="17" alt="">
-        <img class="kd-icon" src="assets/pilih-perangkat/ios-battery-full.svg" width="23" height="17" alt="">
-      </div>
-    </div>
 
     <!-- Figma: "Page content" -->
     <main class="kd-page">
@@ -110,6 +101,7 @@
     </main>
   </div>
 
+  <script src="js/kd-state.js"></script>
   <script src="js/kd-frame.js"></script>
   <script src="js/pilih-perangkat.js"></script>
 </body>

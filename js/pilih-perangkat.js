@@ -1,5 +1,7 @@
 // ====== Pilih perangkat konsultasi (Langkah 2 dari 3) ======
 (function () {
+  if (!window.KD.requireUser()) return;
+
   // Jenis konsultasi dari halaman menu. "optimasi" adalah tampilan di desain Figma.
   var JENIS = {
     kerusakan:   { label: "Kerusakan",         icon: "assets/menu-konsultasi/wrench.svg" },
@@ -8,12 +10,10 @@
     rekomendasi: { label: "Rekomendasi beli",  icon: "assets/menu-konsultasi/shopping-bag.svg" }
   };
 
-  // TODO: isi dengan halaman Langkah 3 (desain Figma "Pilih hape", "Pilih laptop",
-  // "Pilih komputer") setelah halamannya dibuat, misalnya "pilih-laptop.html".
   var LANGKAH_3 = {
-    hape: null,
-    laptop: null,
-    komputer: null
+    hape: "hape",
+    laptop: "laptop",
+    komputer: "komputer"
   };
 
   function baca(kunci) {
@@ -72,6 +72,9 @@
     if (!perangkat) return;
     simpan("kompudocKonsultasi", JSON.stringify({ jenis: jenis, perangkat: perangkat }));
     var tujuan = LANGKAH_3[perangkat];
-    if (tujuan) window.location.href = tujuan;
+    if (tujuan) {
+      window.location.href = "pilih-model.html?perangkat=" + encodeURIComponent(tujuan) +
+        "&jenis=" + encodeURIComponent(jenis);
+    }
   });
 })();

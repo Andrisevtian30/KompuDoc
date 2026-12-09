@@ -1,6 +1,7 @@
 process.env.DB_FILE = ":memory:";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const db = require("../src/db");
 
 // Stub pencarian internet agar test tidak bergantung pada jaringan
 const troubleshoot = require("../src/troubleshoot");
@@ -33,6 +34,38 @@ test("daftar perangkat dan form per perangkat", async () => {
   const form = await (await call("/api/konsultasi/devices/printer/form", { email: null })).json();
   assert.ok(form.questions.some((q) => q.id === "koneksi"));
   assert.equal((await call("/api/konsultasi/devices/__proto__/form", { email: null })).status, 404);
+});
+
+test("akun: daftar, login, dan validasi kredensial", async () => {
+  const credentials = { email: "akun@kompudoc.test", username: "akunbaru", password: "rahasia123" };
+  const registered = await call("/api/auth/register", { method: "POST", email: null, body: credentials });
+  assert.equal(registered.status, 201);
+  assert.deepEqual(await registered.json(), { email: credentials.email, username: credentials.username });
+  const stored = db.prepare("SELECT password_hash FROM users WHERE email = ?").get(credentials.email);
+  assert.notEqual(stored.password_hash, credentials.password);
+
+  const duplicate = await call("/api/auth/register", { method: "POST", email: null, body: credentials });
+  assert.equal(duplicate.status, 409);
+
+  const loggedIn = await call("/api/auth/login", { method: "POST", email: null, body: credentials });
+  assert.equal(loggedIn.status, 200);
+  assert.deepEqual(await loggedIn.json(), { email: credentials.email, username: credentials.username });
+
+  const usernameLogin = await call("/api/auth/login", {
+    method: "POST", email: null, body: { username: credentials.username, password: credentials.password },
+  });
+  assert.equal(usernameLogin.status, 200);
+  assert.deepEqual(await usernameLogin.json(), { email: credentials.email, username: credentials.username });
+
+  const wrongPassword = await call("/api/auth/login", {
+    method: "POST", email: null, body: { ...credentials, password: "passwordsalah" },
+  });
+  assert.equal(wrongPassword.status, 401);
+
+  const invalid = await call("/api/auth/register", {
+    method: "POST", email: null, body: { ...credentials, email: "bukan-email" },
+  });
+  assert.equal(invalid.status, 400);
 });
 
 test("konsultasi: validasi, simpan, dan akses per pengguna", async () => {

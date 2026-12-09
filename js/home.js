@@ -14,11 +14,13 @@ if (storageOk && !data) {
   const user = JSON.parse(data);
   document.getElementById("helloName").textContent = user.username;
   document.getElementById("helloEmail").textContent = user.email;
+  document.getElementById("helloAvatar").textContent = user.username.slice(0, 2).toUpperCase();
 }
 
 // ====== Tab: Konsultasi / Troubleshooting / Riwayat ======
 const API = "http://localhost:3000/api";
 const panel = document.getElementById("panel");
+const dashboard = document.getElementById("dashboard");
 const email = data ? JSON.parse(data).email : "";
 
 async function api(path, options = {}) {
@@ -47,17 +49,82 @@ function field(label, input, id) {
     el("label", { htmlFor: id, textContent: label }), input,
     el("small", { className: "err", id: id + "Err" }));
 }
-function show(...nodes) { panel.hidden = false; panel.replaceChildren(...nodes); }
+function show(...nodes) {
+  dashboard.hidden = true;
+  panel.hidden = false;
+  panel.replaceChildren(...nodes);
+}
 function note(text, cls = "sub") { return el("p", { className: cls, textContent: text }); }
 const fmtDate = (iso) => new Date(iso).toLocaleString("id-ID");
 
-const tabs = { konsultasi: tabKonsultasi, troubleshooting: tabTroubleshooting, riwayat: tabRiwayat };
-document.querySelectorAll(".menu button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".menu button").forEach((b) => b.classList.toggle("active", b === btn));
-    tabs[btn.dataset.tab]().catch((err) => show(note(err.message, "err")));
+const tabs = {
+  konsultasi: tabKonsultasi,
+  troubleshooting: tabTroubleshooting,
+  riwayat: tabRiwayat,
+  profil: tabProfil,
+};
+
+function setActiveNav(view) {
+  document.querySelectorAll(".nav-link").forEach((button) => {
+    button.classList.toggle("active", button.dataset.view === view);
+  });
+}
+
+function openTab(name, query) {
+  setActiveNav(name === "riwayat" || name === "profil" ? name : "bantuan");
+  Promise.resolve().then(() => tabs[name](query))
+    .catch((err) => show(note(err.message, "err")));
+}
+
+function showDashboard() {
+  setActiveNav("dashboard");
+  dashboard.hidden = false;
+  panel.hidden = true;
+  loadRecentConsultations();
+}
+
+document.querySelectorAll("[data-view]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.view === "dashboard") showDashboard();
+    else if (button.dataset.view === "bantuan") openTab("troubleshooting");
+    else openTab(button.dataset.view);
   });
 });
+
+document.querySelectorAll("[data-tab]").forEach((button) => {
+  button.addEventListener("click", () => openTab(button.dataset.tab, button.dataset.query));
+});
+
+async function loadRecentConsultations() {
+  const recent = document.getElementById("recentConsultations");
+  try {
+    const { items } = await api("/riwayat?type=konsultasi&limit=1");
+    const latest = items[0];
+    if (!latest) {
+      recent.replaceChildren(note("Belum ada konsultasi."));
+      return;
+    }
+
+    const title = latest.answers.gejala || latest.answers.masalah || latest.deviceLabel;
+    const status = latest.status === "open" ? "Menunggu teknisi" : latest.status;
+    const date = new Date(latest.createdAt).toLocaleDateString("id-ID", {
+      day: "numeric", month: "short", year: "numeric",
+    });
+    recent.replaceChildren(el("button", {
+      type: "button",
+      className: "recent-item",
+      onclick: () => openTab("riwayat"),
+    },
+    el("span", { className: "recent-icon" },
+      el("img", { src: "assets/menu-konsultasi/laptop.svg", alt: "" })),
+    el("span", { className: "recent-copy" },
+      el("strong", { textContent: title }),
+      el("small", { textContent: `${status} · ${date}` })),
+    el("span", { className: "recent-chevron", textContent: "›", "aria-hidden": "true" })));
+  } catch (error) {
+    recent.replaceChildren(note(error.message, "err"));
+  }
+}
 
 async function tabKonsultasi() {
   show(note("Memuat..."));
@@ -111,11 +178,11 @@ function buildForm(device, questions) {
   return form;
 }
 
-async function tabTroubleshooting() {
+async function tabTroubleshooting(initialQuery = "") {
   const devices = await api("/konsultasi/devices");
   const pick = el("select", { id: "tsDevice" }, el("option", { value: "", textContent: "Semua perangkat" }),
     ...devices.map((d) => el("option", { value: d.key, textContent: d.label })));
-  const q = el("input", { id: "tsQuery", placeholder: "mis. tidak mau menyala", maxLength: 200 });
+  const q = el("input", { id: "tsQuery", value: initialQuery, placeholder: "mis. tidak mau menyala", maxLength: 200 });
   const results = el("div", { className: "field" });
   const form = el("form", { noValidate: true },
     field("Perangkat", pick, "tsDevice"), field("Masalah", q, "tsQuery"),
@@ -152,7 +219,25 @@ async function tabRiwayat() {
     : [note("Belum ada riwayat.")]));
 }
 
-document.getElementById("logoutBtn").addEventListener("click", () => {
+function tabProfil() {
+  const user = data ? JSON.parse(data) : {};
+  const logoutButton = el("button", { type: "button", className: "btn ghost", textContent: "Logout" });
+  logoutButton.addEventListener("click", logout);
+  show(
+    el("h3", { textContent: "Profil" }),
+    el("div", { className: "profile-card" },
+      el("span", { className: "avatar", textContent: (user.username || "U").slice(0, 2).toUpperCase() }),
+      el("div", {},
+        el("strong", { textContent: user.username || "Pengguna" }),
+        el("p", { className: "sub", textContent: user.email || "" }))),
+    logoutButton,
+  );
+}
+
+function logout() {
   try { sessionStorage.removeItem("kompudocUser"); } catch (err) {}
   window.location.href = "index.html";
-});
+}
+
+document.getElementById("logoutBtn").addEventListener("click", logout);
+loadRecentConsultations();
