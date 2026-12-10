@@ -18,7 +18,7 @@ if (storageOk && !data) {
 }
 
 // ====== Tab: Konsultasi / Troubleshooting / Riwayat ======
-const API = "http://localhost:3000/api";
+const API = "https://kompudoc-production.up.railway.app/api";
 const panel = document.getElementById("panel");
 const dashboard = document.getElementById("dashboard");
 const email = data ? JSON.parse(data).email : "";
