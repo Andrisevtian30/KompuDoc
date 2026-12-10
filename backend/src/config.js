@@ -21,6 +21,8 @@ module.exports = {
   nodeEnv,
   isProd: nodeEnv === "production",
   port: int(process.env.PORT, 3000),
+  // Alamat yang di-listen; isi 127.0.0.1 bila diakses lewat reverse proxy/tunnel di mesin yang sama.
+  host: process.env.HOST || undefined,
   dbFile: process.env.DB_FILE || path.join(__dirname, "..", "data", "kompudoc.db"),
   corsOrigins,
   originAllowed: (origin) => corsOrigins.includes("*") || corsOrigins.includes(origin),

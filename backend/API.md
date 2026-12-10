@@ -13,6 +13,12 @@ Format: JSON UTF-8. Status: ✅ sudah ada · 🔜 direncanakan (kontrak ini jadi
 - **Batas laju**: melewati batas menghasilkan 429 dengan header `Retry-After` (detik). Lihat `SECURITY.md`.
 - **Header keamanan** (CSP, `nosniff`, dll.) dikirim di setiap respons.
 
+## Sistem
+
+| Method | Path | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/api/health` ✅ | publik | `{ok:true}` untuk health check hosting |
+
 ## Auth
 
 | Method | Path | Akses | Keterangan |

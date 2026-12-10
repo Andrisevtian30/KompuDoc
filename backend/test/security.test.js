@@ -109,3 +109,9 @@ test("sesi: maksimal 10 sesi aktif per akun", async () => {
   }
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE email = ?").get(email).n, 10);
 });
+
+test("health check publik", async () => {
+  const res = await call("/api/health", { email: null });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+});

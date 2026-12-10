@@ -18,17 +18,18 @@ if (storageOk && !data) {
 }
 
 // ====== Tab: Konsultasi / Troubleshooting / Riwayat ======
-const API = "http://localhost:3000/api";
+const API = window.KD_CONFIG.apiBase + "/api";
 const panel = document.getElementById("panel");
 const dashboard = document.getElementById("dashboard");
 const email = data ? JSON.parse(data).email : "";
+const token = data ? JSON.parse(data).token : "";
 
 async function api(path, options = {}) {
   let res;
   try {
     res = await fetch(API + path, {
       ...options,
-      headers: { "Content-Type": "application/json", "X-User-Email": email },
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
     });
   } catch (err) {
     throw new Error("Server tidak dapat dihubungi. Pastikan backend berjalan.");
