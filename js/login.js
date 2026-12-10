@@ -115,7 +115,7 @@ form.addEventListener("submit", async (event) => {
   authMessage.textContent = "";
 
   try {
-    const response = await fetch(`https://kompudoc-production.up.railway.app/api/auth/${mode}`, {
+    const response = await fetch(`${window.KD_CONFIG.apiBase}/api/auth/${mode}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(user),

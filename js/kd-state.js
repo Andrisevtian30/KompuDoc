@@ -98,12 +98,15 @@
 
   async function api(path, options) {
     var user = currentUser();
-    if (!user) throw new Error("Silakan masuk untuk melanjutkan.");
+    if (!user || typeof user.token !== "string") {
+      signOut();
+      throw new Error("Silakan masuk untuk melanjutkan.");
+    }
     var response;
     try {
-      response = await fetch("https://kompudoc-production.up.railway.app/api" + path, Object.assign({}, options, {
+      response = await fetch(window.KD_CONFIG.apiBase + "/api" + path, Object.assign({}, options, {
         headers: Object.assign(
-          { "Content-Type": "application/json", "X-User-Email": user.email },
+          { "Content-Type": "application/json", "Authorization": "Bearer " + user.token },
           options && options.headers
         )
       }));
@@ -115,6 +118,10 @@
       body = await response.json();
     } catch (error) {
       throw new Error("Respons server tidak dapat dibaca.");
+    }
+    if (response.status === 401) {
+      signOut();
+      throw new Error(body.error || "Sesi berakhir. Silakan masuk kembali.");
     }
     if (!response.ok) throw new Error(body.error || "Permintaan gagal.");
     return body;
