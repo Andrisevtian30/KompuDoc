@@ -1,0 +1,20 @@
+# Layanan backend KompuDoc (systemd --user). Dipasang oleh deploy/install.sh.
+[Unit]
+Description=KompuDoc backend
+After=network-online.target
+
+[Service]
+EnvironmentFile=%h/.config/kompudoc/backend.env
+WorkingDirectory=__APP_DIR__/backend
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/server.js
+Restart=always
+RestartSec=3
+# Pembatasan: tidak bisa naik hak akses, home hanya-baca, hanya folder data yang bisa ditulis
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA_DIR__
+
+[Install]
+WantedBy=default.target
