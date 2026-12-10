@@ -15,7 +15,7 @@ const SECURITY_HEADERS = {
 function corsHeaders(req) {
   const origin = req.headers.origin;
   const headers = {
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-User-Email",
     "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
     "Access-Control-Max-Age": "600",
     "Vary": "Origin",
