@@ -5,6 +5,7 @@ const list = [
   ["002_roles_sessions", require("./002_roles_sessions")],
   ["003_content", require("./003_content")],
   ["004_chat_orders", require("./004_chat_orders")],
+  ["005_lampiran", require("./005_lampiran")],
 ];
 
 function migrate(db) {

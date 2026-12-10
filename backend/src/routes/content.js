@@ -63,6 +63,8 @@ function uniqueSlug(nama) {
 const duplicateName = (err) => err.message.includes("UNIQUE") && new HttpError(409, "Nama kategori sudah dipakai.");
 
 module.exports = [
+  // Health check untuk hosting (tanpa auth, tanpa akses database berat).
+  { method: "GET", path: "/api/health", handler: () => [200, { ok: true }] },
   { method: "GET", path: "/api/kategori", handler: () => [200, db.prepare(`${KATEGORI_SQL} ORDER BY k.nama`).all().map(toKategori)] },
   { method: "GET", path: "/api/kategori/:id", handler: ({ params }) => [200, toKategori(getKategori(params.id))] },
   {

@@ -104,7 +104,7 @@
     }
     var response;
     try {
-      response = await fetch("http://localhost:3000/api" + path, Object.assign({}, options, {
+      response = await fetch(window.KD_CONFIG.apiBase + "/api" + path, Object.assign({}, options, {
         headers: Object.assign(
           { "Content-Type": "application/json", "Authorization": "Bearer " + user.token },
           options && options.headers

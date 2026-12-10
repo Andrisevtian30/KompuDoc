@@ -10,6 +10,14 @@ Format: JSON UTF-8. Status: ✅ sudah ada · 🔜 direncanakan (kontrak ini jadi
 - **Error**: `{ "error": "pesan", "fields"?: { "namaField": "pesan" } }` dengan status 400 (validasi), 401 (belum login / token salah), 403 (role tidak cukup), 404, 409 (konflik), 413, 429, 5xx.
 - **Paginasi**: `?limit=` (1-100, default 20) dan `?offset=`.
 - **Waktu**: ISO 8601 UTC.
+- **Batas laju**: melewati batas menghasilkan 429 dengan header `Retry-After` (detik). Lihat `SECURITY.md`.
+- **Header keamanan** (CSP, `nosniff`, dll.) dikirim di setiap respons.
+
+## Sistem
+
+| Method | Path | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/api/health` ✅ | publik | `{ok:true}` untuk health check hosting |
 
 ## Auth
 
@@ -64,6 +72,16 @@ Chat hanya bisa dikirim saat `assigned`, oleh pemilik dan teknisi yang mengambil
 
 Pesan: `{id, tiketId, from, role, teks, createdAt}`.
 
+**Lampiran** (screenshot / log error) ✅ — maks 10 per tiket, hanya saat tiket belum ditutup:
+
+| Method | Path | Akses | Keterangan |
+|---|---|---|---|
+| POST | `/api/tiket/:id/lampiran?nama=error.log` ✅ | peserta | Body = berkas mentah; `Content-Type`: `image/png`, `image/jpeg`, `image/webp` (maks 2 MB, isi harus cocok) atau `text/plain` (UTF-8, maks 200 KB). Selain itu 415 → 201 `{id, tiketId, nama, tipe, ukuran, createdAt}` |
+| GET | `/api/tiket/:id/lampiran` ✅ | peserta, admin | Daftar metadata |
+| GET | `/api/lampiran/:id` ✅ | peserta, admin | Unduh berkas (`attachment`). Pakai `fetch` + Authorization lalu blob, bukan `<img src>` |
+
+Lampiran baru juga disiarkan di WebSocket: `{"type":"attachment", ...metadata}`.
+
 **WebSocket** `ws://<host>/ws?tiket=<id>` ✅
 1. Setelah terhubung, kirim `{"type":"auth","token":"<token>"}` dalam 5 detik (token tidak ditaruh di URL agar tidak masuk log). Gagal auth atau bukan peserta → ditutup dengan kode 4401; JSON rusak → 4400.
 2. Server → klien: `{"type":"ready","status","messages":[...]}` (riwayat), `{"type":"message", ...pesan}`, `{"type":"status","status"}`, `{"type":"error","error"}`.
@@ -91,5 +109,6 @@ Migrasi ada di `src/migrations/` dan dijalankan otomatis saat start (dicatat di 
 - ✅ `kategori_kerusakan(id, slug, nama, deskripsi)`, `video_tutorial(id, kategori_id FK, judul, url, deskripsi, device, created_by, created_at)`
 - ✅ `konsultasi`, `troubleshooting_log`
 - ✅ `konsultasi` + `teknisi_email`, `pesan_konsultasi`, `pesanan_servis`, `spare_parts`, `pesanan_part`, `pesanan_part_item`
+- ✅ `lampiran(id, konsultasi_id FK, user_email, nama, tipe, ukuran, data BLOB, created_at)`
 
 Catatan untuk Andriy (database): sesuaikan nama tabel/kolom dengan ERD di timeline (#3) bila berbeda; perubahan dilakukan lewat migrasi baru.

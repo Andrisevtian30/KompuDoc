@@ -3,6 +3,7 @@ const { randomBytes, scrypt, timingSafeEqual } = require("node:crypto");
 const db = require("../db");
 const config = require("../config");
 const { HttpError, createSession, revokeToken } = require("../http");
+const { limiter } = require("../security");
 
 const scryptAsync = promisify(scrypt);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -88,8 +89,12 @@ const authRoutes = [
   },
   {
     method: "POST", path: "/api/auth/login",
-    handler: async ({ body }) => {
+    handler: async ({ body, ip }) => {
       const { email, username, password } = loginCredentials(body);
+      // Kunci sementara setelah beberapa kali gagal untuk akun yang sama dari IP yang sama.
+      const failKey = `fail:${(email || username).toLowerCase()}|${ip}`;
+      const wait = limiter.peek(failKey, config.loginMaxFails);
+      if (wait) throw new HttpError(429, "Terlalu banyak percobaan masuk. Coba lagi nanti.", { retryAfter: wait });
       const user = email
         ? db.prepare("SELECT email, username, role, password_salt, password_hash FROM users WHERE email = ?").get(email)
         : db.prepare("SELECT email, username, role, password_salt, password_hash FROM users WHERE username = ? COLLATE NOCASE").get(username);
@@ -99,8 +104,10 @@ const authRoutes = [
       const usernameMatches = user && (!email || user.username.toLowerCase() === username.toLowerCase());
 
       if (!timingSafeEqual(actualHash, expectedHash) || !usernameMatches) {
+        limiter.add(failKey, 15 * 60 * 1000);
         throw new HttpError(401, "Email, username, atau password salah.");
       }
+      limiter.clear(failKey);
 
       db.prepare("DELETE FROM sessions WHERE expires_at <= ?").run(new Date().toISOString());
       return [200, session(user)];
