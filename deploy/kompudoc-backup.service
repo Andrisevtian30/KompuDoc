@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup database KompuDoc
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/kompudoc/backend.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning __APP_DIR__/deploy/backup.js

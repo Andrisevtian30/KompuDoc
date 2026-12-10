@@ -38,7 +38,7 @@ Proyek ini dibuat menggunakan **HTML**, **CSS**, dan **JavaScript**
 Jalankan tes backend dari folder `backend` dengan `npm test`.
 
 ### Konfigurasi backend
-Salin `backend/.env.example` ke `backend/.env` lalu isi. `ADMIN_EMAIL` dan `ADMIN_PASSWORD` membuat akun admin pertama saat server start. Admin bisa menjadikan akun lain teknisi lewat `PATCH /api/users/:email/role`. Semua endpoint terautentikasi memakai header `Authorization: Bearer <token>`. Daftar lengkap endpoint ada di `backend/API.md`.
+Salin `backend/.env.example` ke `backend/.env` lalu isi. `ADMIN_EMAIL` dan `ADMIN_PASSWORD` membuat akun admin pertama saat server start. Admin bisa menjadikan akun lain teknisi lewat `PATCH /api/users/:email/role`. Semua endpoint terautentikasi memakai header `Authorization: Bearer <token>`. Daftar lengkap endpoint ada di `backend/API.md`. Jalankan `npm install` di folder `backend` sekali (dependensi: `ws` untuk live chat WebSocket). Panduan deployment (Vercel + backend di PC lewat Tailscale Funnel) ada di `DEPLOY.md`; untuk produksi baca juga `backend/SECURITY.md` (`NODE_ENV=production`, `CORS_ORIGIN`, `TRUST_PROXY=1`).
 
 ## Struktur Proyek
 ```text
