@@ -103,7 +103,7 @@ a { color: inherit; text-decoration: none; }
    1. MENU UTAMA KONSULTASI
    ========================================================= */
 
-/* Navigasi (di Figma berada di bagian atas frame) */
+/* Navigasi utama; ditampilkan di bagian bawah frame */
 .kd-nav {
   display: flex;
   align-items: center;

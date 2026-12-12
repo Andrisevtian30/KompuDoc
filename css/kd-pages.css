@@ -589,3 +589,185 @@
   .kd-status-tag { margin-left: auto; }
   .kd-form-actions { flex-wrap: wrap; }
 }
+
+.kd-body.kd-app-body,
+.kd-body.kd-full-page {
+  min-height: 100vh;
+  height: auto;
+  align-items: stretch;
+  padding: 0;
+  background: var(--kd-app-bg);
+  color: var(--kd-app-fg);
+}
+
+.kd-app-body .kd-app-shell {
+  width: 100%;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.kd-full-page .kd-frame {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  flex: 1 0 100%;
+  zoom: 1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  background: var(--kd-app-bg);
+  color: var(--kd-app-fg);
+}
+
+.kd-home-page .kd-frame {
+  justify-content: space-between;
+}
+
+.kd-home-page .kd-frame .kd-nav {
+  border-top: 1px solid var(--kd-app-line);
+  border-bottom: 0;
+}
+
+.kd-account-page {
+  --kd-white: var(--kd-app-surface);
+  --kd-frame-bg: var(--kd-app-bg);
+  --kd-line-2: var(--kd-app-line);
+  --kd-muted-2: var(--kd-app-muted);
+}
+
+.kd-account-page .kd-akun-content {
+  flex: 1 0 auto;
+  min-height: 0;
+  color: var(--kd-app-fg);
+}
+
+.kd-account-page .kd-akun-panel {
+  width: min(1040px, 100%);
+}
+
+.kd-account-page .kd-identity-copy {
+  color: #ffffff;
+}
+
+.kd-account-page .kd-identity-avatar {
+  background: #ffffff;
+  color: #17191d;
+}
+
+.kd-account-page .kd-input {
+  color: var(--kd-app-fg);
+}
+
+.kd-account-page .kd-anav-label--active {
+  color: var(--kd-app-fg);
+}
+
+.kd-account-page .kd-frame input:focus-visible {
+  outline-color: var(--kd-app-fg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kd-account-page .kd-frame .kd-tile-42 .kd-icon,
+  :root:not([data-theme="light"]) .kd-account-page .kd-frame .kd-tab[aria-current="page"] .kd-icon,
+  :root:not([data-theme="light"]) .kd-account-page .kd-frame .kd-btn--yellow .kd-icon,
+  :root:not([data-theme="light"]) .kd-account-page .kd-frame .kd-anav-icon--active .kd-icon {
+    filter: none;
+  }
+}
+
+:root[data-theme="dark"] .kd-account-page .kd-frame .kd-tile-42 .kd-icon,
+:root[data-theme="dark"] .kd-account-page .kd-frame .kd-tab[aria-current="page"] .kd-icon,
+:root[data-theme="dark"] .kd-account-page .kd-frame .kd-btn--yellow .kd-icon,
+:root[data-theme="dark"] .kd-account-page .kd-frame .kd-anav-icon--active .kd-icon {
+  filter: none;
+}
+
+@media (max-width: 900px) {
+  .kd-account-page .kd-profile-row,
+  .kd-account-page .kd-form-row {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .kd-account-page .kd-profile-side,
+  .kd-account-page .kd-guide {
+    width: 100%;
+  }
+
+  .kd-account-page .kd-dev-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .kd-account-page .kd-akun-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .kd-home-page .kd-frame {
+    padding-bottom: 78px;
+  }
+
+  .kd-home-page .kd-banner-copy {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .kd-home-page .kd-banner-note-text {
+    white-space: normal;
+  }
+
+  .kd-account-page .kd-akun-content {
+    padding: 20px 16px 24px;
+  }
+
+  .kd-account-page .kd-akun-title {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .kd-account-page .kd-akun-title .kd-title-32,
+  .kd-account-page .kd-akun-title .kd-sub-15 {
+    white-space: normal;
+  }
+
+  .kd-account-page .kd-akun-titlerow {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .kd-account-page .kd-dev-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .kd-account-page .kd-field-pair {
+    flex-direction: column;
+  }
+
+  .kd-account-page .kd-field-pair > .kd-field {
+    flex: auto;
+  }
+
+  .kd-account-page .kd-kind-chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .kd-account-page .kd-akun-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: auto;
+    min-height: 72px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .kd-account-page .kd-anav-item {
+    width: auto;
+    min-width: 0;
+  }
+}

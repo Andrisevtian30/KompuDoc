@@ -499,6 +499,8 @@ select.invalid, textarea.invalid { border-color: var(--error); }
   --kd-error: var(--kd-login-error);
   min-height: 100vh;
   height: auto;
+  padding: 0;
+  align-items: stretch;
   background: var(--kd-login-bg);
   color: var(--kd-login-fg);
   color-scheme: light;
@@ -565,10 +567,10 @@ select.invalid, textarea.invalid { border-color: var(--error); }
 }
 
 .kd-login-page .kd-frame--login {
-  width: min(100%, 1440px);
+  width: 100%;
   height: auto;
-  min-height: calc(100vh - 32px);
-  flex: 0 1 1440px;
+  min-height: 100vh;
+  flex: 1 0 100%;
   gap: clamp(24px, 4vw, 56px);
   padding: clamp(24px, 5vw, 72px) clamp(16px, 8.33vw, 120px);
   overflow: hidden;
@@ -577,7 +579,7 @@ select.invalid, textarea.invalid { border-color: var(--error); }
 }
 
 .kd-login-page .kd-frame--login::after {
-  border-color: var(--kd-login-line);
+  display: none;
 }
 
 .kd-login-page .kd-login {
@@ -620,13 +622,13 @@ select.invalid, textarea.invalid { border-color: var(--error); }
 
 @media (max-width: 600px) {
   .kd-login-page {
-    align-items: flex-start;
-    padding: 12px;
+    align-items: stretch;
+    padding: 0;
   }
 
   .kd-login-page .kd-frame--login {
-    min-height: calc(100vh - 24px);
-    flex-basis: auto;
+    min-height: 100vh;
+    flex-basis: 100%;
     padding: 28px clamp(14px, 5vw, 28px);
   }
 
