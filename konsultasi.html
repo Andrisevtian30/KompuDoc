@@ -8,31 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/konsultasi.css">
+  <link rel="stylesheet" href="css/kd-pages.css">
 </head>
-<body class="kd-body">
+<body class="kd-body kd-full-page kd-home-page">
 
   <!-- Figma: "Menu utama konsultasi" (1440 x 960) -->
   <div class="kd-frame" data-figma="Menu utama konsultasi">
-
-    <!-- Figma: "Bottom navigation" — di desain posisinya di atas frame -->
-    <nav class="kd-nav" aria-label="Navigasi utama">
-      <a class="kd-nav-item" href="konsultasi.html" aria-current="page">
-        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/house.svg" width="19" height="19" alt=""></span>
-        <span class="kd-nav-label">Beranda</span>
-      </a>
-      <a class="kd-nav-item" href="riwayat.html">
-        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/clock-3.svg" width="19" height="19" alt=""></span>
-        <span class="kd-nav-label">Riwayat</span>
-      </a>
-      <a class="kd-nav-item" href="bantuan.html">
-        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/message-circle-question.svg" width="19" height="19" alt=""></span>
-        <span class="kd-nav-label">Bantuan</span>
-      </a>
-      <a class="kd-nav-item" href="akun.html?view=profile">
-        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/circle-user-round.svg" width="19" height="19" alt=""></span>
-        <span class="kd-nav-label">Profil</span>
-      </a>
-    </nav>
 
     <!-- Figma: "Desktop content" -->
     <div class="kd-desktop">
@@ -51,12 +32,6 @@
             <img class="kd-icon" src="assets/menu-konsultasi/bell.svg" width="19" height="19" alt="">
             <span class="kd-notif-dot"></span>
           </button>
-          <div class="kd-status-pill" aria-hidden="true">
-            <span class="kd-status-time">9:41</span>
-            <img class="kd-icon" src="assets/menu-konsultasi/ios-signal.svg" width="17" height="17" alt="">
-            <img class="kd-icon" src="assets/menu-konsultasi/ios-wifi-signal.svg" width="17" height="17" alt="">
-            <img class="kd-icon" src="assets/menu-konsultasi/ios-battery-full.svg" width="23" height="17" alt="">
-          </div>
         </div>
       </header>
 
@@ -140,6 +115,25 @@
         </aside>
       </main>
     </div>
+
+    <nav class="kd-nav" aria-label="Navigasi utama">
+      <a class="kd-nav-item" href="konsultasi.html" aria-current="page">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/house.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Beranda</span>
+      </a>
+      <a class="kd-nav-item" href="riwayat.html">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/clock-3.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Riwayat</span>
+      </a>
+      <a class="kd-nav-item" href="bantuan.html">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/message-circle-question.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Bantuan</span>
+      </a>
+      <a class="kd-nav-item" href="akun.html?view=profile">
+        <span class="kd-nav-icon"><img class="kd-icon" src="assets/menu-konsultasi/circle-user-round.svg" width="19" height="19" alt=""></span>
+        <span class="kd-nav-label">Profil</span>
+      </a>
+    </nav>
   </div>
 
   <script src="js/config.js"></script>

@@ -8,7 +8,7 @@
    ========================================================= */
 
 :root {
-  --kd-accent: #fbf000;
+  --kd-accent: #3b82f6;
   --kd-black: #000000;
   --kd-white: #ffffff;
   --kd-frame-bg: #f8fafc;
@@ -21,6 +21,16 @@
 
   /* Diatur oleh js/kd-frame.js agar frame 1440x960 muat di layar */
   --kd-scale: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kd-accent: #60a5fa;
+  }
+}
+
+:root[data-theme="dark"] {
+  --kd-accent: #60a5fa;
 }
 
 * { box-sizing: border-box; }
@@ -103,7 +113,7 @@ a { color: inherit; text-decoration: none; }
    1. MENU UTAMA KONSULTASI
    ========================================================= */
 
-/* Navigasi (di Figma berada di bagian atas frame) */
+/* Navigasi utama; ditampilkan di bagian bawah frame */
 .kd-nav {
   display: flex;
   align-items: center;
@@ -331,7 +341,7 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 
-/* Ilustrasi headset (kotak kuning dirotasi -4°) */
+/* Ilustrasi headset (kotak biru dirotasi -4°) */
 .kd-support-art {
   position: relative;
   width: 93.924px;
@@ -548,7 +558,7 @@ a { color: inherit; text-decoration: none; }
    2. PILIH PERANGKAT KONSULTASI
    ========================================================= */
 
-/* Cahaya kuning di latar (SVG = area yang terlihat di dalam frame Figma) */
+/* Cahaya biru di latar (SVG = area yang terlihat di dalam frame Figma) */
 .kd-blob {
   position: absolute;
   pointer-events: none;
