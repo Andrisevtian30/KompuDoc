@@ -10,22 +10,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --kd-app-bg: #1c1b18;
-    --kd-app-surface: #29261f;
+    --kd-app-bg: #0f172a;
+    --kd-app-surface: #1e293b;
     --kd-app-fg: #f2f1ec;
-    --kd-app-muted: #b1ae95;
-    --kd-app-line: #433d2a;
+    --kd-app-muted: #a7b3c2;
+    --kd-app-line: #334155;
     --kd-app-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --kd-app-bg: #1c1b18;
-  --kd-app-surface: #29261f;
+  --kd-app-bg: #0f172a;
+  --kd-app-surface: #1e293b;
   --kd-app-fg: #f2f1ec;
-  --kd-app-muted: #b1ae95;
-  --kd-app-line: #433d2a;
+  --kd-app-muted: #a7b3c2;
+  --kd-app-line: #334155;
   --kd-app-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
   color-scheme: dark;
 }
@@ -40,6 +40,7 @@
   :root:not([data-theme="light"]) .kd-frame .kd-recent-icon .kd-icon,
   :root:not([data-theme="light"]) .kd-frame .kd-device-art .kd-icon,
   :root:not([data-theme="light"]) .kd-frame .kd-banner-note .kd-icon,
+  :root:not([data-theme="light"]) .kd-frame .kd-confirm .kd-icon,
   :root:not([data-theme="light"]) .kd-frame .kd-support-art-icon,
   :root:not([data-theme="light"]) .kd-frame .kd-help .kd-icon,
   :root:not([data-theme="light"]) .kd-frame .kd-chip .kd-icon,
@@ -58,6 +59,7 @@
 :root[data-theme="dark"] .kd-frame .kd-recent-icon .kd-icon,
 :root[data-theme="dark"] .kd-frame .kd-device-art .kd-icon,
 :root[data-theme="dark"] .kd-frame .kd-banner-note .kd-icon,
+:root[data-theme="dark"] .kd-frame .kd-confirm .kd-icon,
 :root[data-theme="dark"] .kd-frame .kd-support-art-icon,
 :root[data-theme="dark"] .kd-frame .kd-help .kd-icon,
 :root[data-theme="dark"] .kd-frame .kd-chip .kd-icon,
@@ -924,6 +926,26 @@
 
 :root[data-theme="dark"] .kd-flow-page {
   --kd-error: #f2877f;
+}
+
+.kd-flow-page .kd-frame .kd-pm-register-icon .kd-icon,
+.kd-flow-page .kd-frame .kd-pill .kd-icon,
+.kd-flow-page .kd-frame .kd-chat-send .kd-icon {
+  filter: brightness(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kd-flow-page .kd-frame .kd-pm-register-icon .kd-icon,
+  :root:not([data-theme="light"]) .kd-flow-page .kd-frame .kd-pill .kd-icon,
+  :root:not([data-theme="light"]) .kd-flow-page .kd-frame .kd-chat-send .kd-icon {
+    filter: brightness(0);
+  }
+}
+
+:root[data-theme="dark"] .kd-flow-page .kd-frame .kd-pm-register-icon .kd-icon,
+:root[data-theme="dark"] .kd-flow-page .kd-frame .kd-pill .kd-icon,
+:root[data-theme="dark"] .kd-flow-page .kd-frame .kd-chat-send .kd-icon {
+  filter: brightness(0);
 }
 
 @media (max-width: 900px) {

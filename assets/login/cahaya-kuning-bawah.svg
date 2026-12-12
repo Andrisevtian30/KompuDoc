@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Cahaya kuning" opacity="0.5" filter="url(#filter0_f_0_18)">
-<circle cx="400" cy="400" r="250" fill="#FBF000"/>
+<g id="Cahaya biru" opacity="0.5" filter="url(#filter0_f_0_18)">
+<circle cx="400" cy="400" r="250" fill="#3B82F6"/>
 </g>
 <defs>
 <filter id="filter0_f_0_18" x="0" y="0" width="800" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">

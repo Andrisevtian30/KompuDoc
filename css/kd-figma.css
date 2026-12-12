@@ -37,7 +37,7 @@
   border-radius: 0;
 }
 
-/* Cahaya kuning di latar (ukuran SVG sudah termasuk area blur) */
+/* Cahaya biru di latar (ukuran SVG sudah termasuk area blur) */
 .kd-glow {
   position: absolute;
   pointer-events: none;
@@ -162,7 +162,7 @@ input, textarea { font: inherit; color: inherit; margin: 0; }
 
 .kd-flow-main > * { margin: auto 0; }
 
-/* Langkah 3 dari 3: track ikut kuning */
+/* Langkah 3 dari 3: track ikut warna aksen */
 .kd-progress-track--full { background: var(--kd-accent); }
 
 /* ---------- Pilih hape / laptop / komputer ---------- */
